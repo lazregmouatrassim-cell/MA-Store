@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running | MA Store</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: edge-to-edge tiles alternating white / near-black / parchment, then a utility grid */
+:root{
+  --blue:#0066cc; --focus:#0071e3; --blue-dark:#2997ff;
+  --ink:#1d1d1f; --ink80:#333333; --ink48:#7a7a7a; --muted-dark:#cccccc;
+  --canvas:#ffffff; --parch:#f5f5f7; --pearl:#fafafc; --hair:#e0e0e0; --soft:#f0f0f0;
+  --tile1:#272729; --tile3:#252527; --black:#000000; --on:#ffffff;
+  --card:#ffffff; --link:#0066cc; --bar:rgba(245,245,247,.8); --glass:rgba(245,245,247,.6); --glass-edge:rgba(255,255,255,.75); --thumb:rgba(255,255,255,.75);
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Inter","IBM Plex Sans Arabic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.6 var(--font)}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1{font-size:56px;font-weight:600;line-height:1.2}
+h2{font-size:40px;font-weight:600;line-height:1.25}
+h3{font-size:17px;font-weight:600;line-height:1.35}
+.lead{font-size:28px;font-weight:400;line-height:1.35}
+.wrap{max-width:1440px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--blue);text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:9999px;border:1px solid var(--blue);background:var(--blue);color:var(--on);font-size:17px}
+.btn.ghost{background:transparent;color:var(--blue)}
+.dark .btn.ghost{color:var(--blue-dark);border-color:var(--blue-dark)}
+.btn:active,.icon:active,.chip:active{transform:scale(.95)}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--ink48);cursor:default}
+
+nav.global{background:var(--black);color:var(--on);font-size:12px}
+nav.global .wrap{display:flex;align-items:center;gap:20px;height:44px}
+nav.global a{color:var(--on)}
+.brand{font-weight:700;font-size:15px;margin-inline-end:auto}
+.bag{background:none;border:0;color:var(--on);height:44px;display:flex;align-items:center;gap:6px;font-size:12px;padding:0 4px}
+.bag b{background:var(--blue);border-radius:9999px;min-width:18px;height:18px;display:grid;place-items:center;font-size:11px}
+.sub{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.sub .wrap{display:flex;align-items:center;gap:22px;height:52px;font-size:14px}
+.sub strong{font-size:21px;font-weight:600;margin-inline-end:auto}
+.sub a.l{color:var(--ink)}
+.sub .btn{min-height:32px;font-size:14px;padding:2px 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--black);z-index:10}
+
+.tile{padding-block:64px 56px;text-align:center}
+.tile .wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile.parch{background:var(--parch)}
+.tile.dark{background:var(--tile1);color:var(--on)}
+.tile.dark .sec{color:var(--muted-dark)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.stage{width:min(760px,100%);margin-top:32px}
+.stage svg,.pic svg,.view svg,.row svg{display:block;width:100%;height:auto;overflow:visible}
+.shadow{filter:drop-shadow(3px 5px 30px rgba(0,0,0,.22))}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--canvas);padding-block:12px}
+.duo>.tile{min-width:0;padding-inline:16px}
+.duo h2{font-size:34px}
+.duo .lead{font-size:21px}
+
+#shop{background:var(--parch);padding-block:80px;scroll-margin-top:52px}
+#shop h2{text-align:center}
+.tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-block:32px 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border-radius:9999px;border:1px solid var(--hair);background:var(--canvas);font-size:14px}
+.chip[aria-pressed="true"]{border:2px solid var(--focus);padding:5px 15px}
+.search{height:44px;border-radius:9999px;border:1px solid rgba(0,0,0,.08);background:var(--canvas);padding:0 20px;width:min(300px,100%)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--canvas);border:1px solid var(--hair);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.pic{aspect-ratio:4/3;display:grid;align-items:center;background:none;border:0;padding:0;margin-bottom:8px;width:100%;border-radius:8px}
+.card .cat{font-size:14px;color:var(--ink48)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--blue);min-height:44px;padding:0}
+.empty{text-align:center;padding:48px 0;grid-column:1/-1}
+.price{font-variant-numeric:tabular-nums}
+
+#sizes{padding-block:80px;scroll-margin-top:52px}
+#sizes .wrap{max-width:780px;text-align:center}
+.scroll{overflow-x:auto;margin-top:28px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{border-bottom:1px solid var(--hair);padding:12px;white-space:nowrap;text-align:center}
+th{font-weight:600}
+
+footer{background:var(--parch);color:var(--ink80);font-size:12px;padding-block:48px;border-top:1px solid var(--hair)}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{font-size:14px}
+footer a,footer span{display:block;color:var(--ink80);font-size:14px;line-height:2.4}
+footer .legal{color:var(--ink48);border-top:1px solid var(--hair);margin-top:32px;padding-top:16px}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);color:var(--ink);background:var(--canvas)}
+dialog::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(8px)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px 0}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:rgba(210,210,215,.64);font-size:22px;line-height:1;flex:none}
+.prod{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:16px 24px 28px}
+.prod>*{min-width:0}
+.view{background:var(--parch);border-radius:18px;padding:32px 20px;align-self:start}
+.opt{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.sw{display:inline-flex;align-items:center;gap:8px}
+.sw i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.size{min-width:52px;direction:ltr}
+.cartbody{padding:8px 24px 0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:14px;border-bottom:1px solid var(--soft)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);background:var(--pearl)}
+.bar{position:sticky;bottom:0;background:rgba(245,245,247,.85);backdrop-filter:blur(20px);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--ink48);padding:12px 24px}
+textarea{width:100%;min-height:130px;border:1px solid var(--hair);border-radius:11px;padding:10px;font:14px/1.6 var(--font)}
+
+@media (max-width:1068px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:40px}}
+@media (max-width:833px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.duo,.prod{grid-template-columns:minmax(0,1fr)}.sub a.l{display:none}nav.global a.l{display:none}}
+@media (max-width:640px){h1{font-size:34px}h2{font-size:30px}.lead{font-size:21px}.tile{padding-block:48px}footer .cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:500px){.grid{grid-template-columns:minmax(0,1fr)}.sub strong{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+[hidden]{display:none!important}
+img.ph{display:block;width:100%;height:auto;aspect-ratio:400/220;object-fit:contain}
+.pic>span{display:block;width:100%}
+.langs{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:9999px;padding:2px;direction:ltr}
+.langs button{background:none;border:0;color:var(--on);font-size:12px;min-width:38px;height:30px;padding:0 8px;border-radius:9999px}
+.langs button[aria-pressed="true"]{background:var(--blue)}
+html:not([lang="ar"]) h1{letter-spacing:-.28px;line-height:1.1}
+html:not([lang="ar"]) h2{letter-spacing:-.3px}
+html:not([lang="ar"]) body{letter-spacing:-.2px}
+html:not([lang="ar"]) .sub .wrap{gap:18px}
+@media (max-width:420px){nav.global .wrap{gap:10px}.bag span{display:none}}
+:root[data-theme="dark"]{--canvas:#000000;--parch:#161617;--card:#1d1d1f;--ink:#f5f5f7;--ink80:#cccccc;--ink48:#98989d;--pearl:#2a2a2c;--hair:#3a3a3c;--soft:#2a2a2c;--link:#2997ff;--bar:rgba(22,22,23,.8);--glass:rgba(44,44,48,.6);--glass-edge:rgba(255,255,255,.22);--thumb:rgba(255,255,255,.18);color-scheme:dark}
+body,.card,.chip,.search,dialog,.tile,#shop,footer,.view{transition:background-color .35s,color .35s,border-color .35s}
+body{overflow-x:clip;padding-bottom:84px}
+a,.link,.btn.ghost{color:var(--link)}
+nav.global a,nav.global a.brand{color:var(--on)} .sub a.l{color:var(--ink)} footer a{color:var(--ink80)} .sub a.btn,a.btn:not(.ghost){color:var(--on)}
+.card,.chip,.search,dialog{background:var(--card)}
+.sub,.bar{background:var(--bar)}
+.qty button,textarea{background:var(--pearl);color:var(--ink)}
+.theme{width:44px;height:44px;border:0;background:none;color:var(--on);display:grid;place-items:center;padding:0}
+img.ph.photo{aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.shadow:has(img.ph.photo){filter:none}
+.stage img.ph.photo{aspect-ratio:16/10}
+.row img.ph.photo{aspect-ratio:1;border-radius:8px}
+.dock{position:fixed;z-index:20;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 0;direction:ltr;display:grid;grid-template-columns:repeat(3,84px);padding:5px;border-radius:9999px;background:var(--glass);backdrop-filter:blur(16px) saturate(190%);-webkit-backdrop-filter:blur(16px) saturate(190%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 1px var(--glass-edge),inset 0 -6px 12px rgba(255,255,255,.12),0 10px 32px rgba(0,0,0,.22);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.dock button{position:relative;z-index:1;height:44px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;border-radius:9999px;cursor:inherit}
+.dock .thumb{position:absolute;top:5px;left:5px;width:84px;height:44px;border-radius:9999px;background:linear-gradient(160deg,var(--thumb),rgba(255,255,255,.12) 55%,var(--thumb));border:1px solid var(--glass-edge);box-shadow:inset 0 1px 2px var(--glass-edge),0 3px 12px rgba(0,0,0,.18);backdrop-filter:brightness(1.12) saturate(160%);translate:calc(var(--x,2) * 84px) 0;transition:translate .5s cubic-bezier(.3,1.45,.5,1),scale .25s}
+.dock.drag{cursor:grabbing}
+.dock.drag .thumb{transition:scale .25s;scale:1.14 1.1}
+@media (prefers-reduced-motion:reduce){.dock .thumb{transition:none}}
+
+.navlogo{display:flex;align-items:center;margin-inline-end:auto;height:44px}
+.navlogo img{height:30px;width:auto;max-width:160px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:12px}
+.cats .tile{min-width:0;padding:48px 16px;justify-content:flex-start;display:flex;flex-direction:column;align-items:center;gap:8px}
+.figure{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:var(--parch);display:grid;align-items:center;flex:none}
+.figure>svg{width:88%;margin:auto;display:block;height:auto}
+.figure>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--parch)}
+.cats .figure{margin-top:24px;max-width:560px}
+.cats .dark .figure,.cats .dark .figure>img{background:#3a3a3c}
+.slides{display:flex;direction:ltr;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.slides .figure{flex:0 0 100%;scroll-snap-align:start;border-radius:0}
+.dots{display:flex;justify-content:center;direction:ltr}
+.dots button{width:36px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hair)}
+.dots button[aria-current="true"]::before{background:var(--blue);width:18px;border-radius:9px}
+.card{min-width:0;padding:16px}
+.card select,.form input,.form select,.form textarea{width:100%;min-height:44px;border:1px solid var(--hair);border-radius:11px;background:var(--card);color:var(--ink);padding:8px 12px;font:inherit}
+.form textarea{min-height:70px}
+.card .acts{display:grid;gap:8px;margin-top:8px}
+.card .btn{font-size:15px;padding-inline:10px}
+.form{display:grid;gap:10px;padding:16px 24px}
+.form label{display:grid;gap:4px;font-size:14px}
+.sums{padding:8px 24px;display:grid;gap:4px}
+.err{color:#d70015;font-size:14px;padding:0 24px}
+:root[data-theme="dark"] .err{color:#ff453a}
+a.btn.wa{width:100%}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--canvas);padding:8px 18px;border-radius:9999px;font-size:14px;z-index:21}
+footer bdi{display:inline}
+@media (max-width:833px){.cats{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body data-page="running">
+<div id="app"></div>
+<script>
+/* ═══════ إعدادات المتجر: غيّر ما بين "  " فقط ═══════ */
+window.CONFIG = {
+
+  /* صورة اللوجو في الشريط العلوي: ضع ملفك باسم images/logo.png
+     أو غيّر المسار. إذا لم توجد الصورة يظهر الاسم MA Store */
+  logo: "images/logo.png",
+
+  whatsapp: "213553613038",        /* رقم الطلبات بصيغة دولية بدون + */
+  phone: "0553 61 30 38",          /* الرقم كما يظهر للزبون */
+
+  /* سعر التوصيل بالدينار. 0 = "يُحدد عند التأكيد" */
+  delivery: { home: 0, office: 0 },
+  /* أسعار خاصة حسب رقم الولاية، مثال: 16: { home: 400, office: 250 } */
+  deliveryByWilaya: { },
+
+  sizes: [39,40,41,42,43,44,45],
+  defaultLang: "ar",               /* ar أو fr أو en */
+
+  /* صور الأقسام الأربعة في الصفحة الرئيسية.
+     ضع ملفك بنفس الاسم. temp صورة مؤقتة من الإنترنت تظهر إلى أن تضع ملفك */
+  home: {
+    running: { image: "images/home/running.jpg", temp: "https://burst.shopifycdn.com/photos/close-up-of-some-running-shoes.jpg?width=925&format=pjpg&exif=0&iptc=0" },
+    sport:   { image: "images/home/sport.jpg",   temp: "https://burst.shopifycdn.com/photos/athlete-tying-running-shoes.jpg?width=925&format=pjpg&exif=0&iptc=0" },
+    casual:  { image: "images/home/casual.jpg",  temp: "https://burst.shopifycdn.com/photos/pair-of-navy-blue-skate-shoes.jpg?width=925&format=pjpg&exif=0&iptc=0" },
+    classic: { image: "images/home/classic.jpg", temp: "https://burst.shopifycdn.com/photos/loafers-leaning-along-white-wall.jpg?width=925&format=pjpg&exif=0&iptc=0" }
+  }
+};
+
+/* أحذية الجري: 30 بطاقة
+   price  = السعر بالدينار (أرقام فقط)
+   name   = اسم الحذاء
+   images = أربع صور. ضع ملفاتك في images/running/ بنفس الأسماء
+            (01-1.jpg ... 01-4.jpg) أو اكتب مساراً أو رابطاً آخر.
+   لا تغيّر id. */
+window.PRODUCTS = window.PRODUCTS || {};
+window.PRODUCTS.running = [
+  { id:"running-01", name:"Run 01", price:9800,
+    images:["images/running/01-1.jpg", "images/running/01-2.jpg", "images/running/01-3.jpg", "images/running/01-4.jpg"] },
+  { id:"running-02", name:"Run 02", price:10300,
+    images:["images/running/02-1.jpg", "images/running/02-2.jpg", "images/running/02-3.jpg", "images/running/02-4.jpg"] },
+  { id:"running-03", name:"Run 03", price:10800,
+    images:["images/running/03-1.jpg", "images/running/03-2.jpg", "images/running/03-3.jpg", "images/running/03-4.jpg"] },
+  { id:"running-04", name:"Run 04", price:11300,
+    images:["images/running/04-1.jpg", "images/running/04-2.jpg", "images/running/04-3.jpg", "images/running/04-4.jpg"] },
+  { id:"running-05", name:"Run 05", price:11800,
+    images:["images/running/05-1.jpg", "images/running/05-2.jpg", "images/running/05-3.jpg", "images/running/05-4.jpg"] },
+  { id:"running-06", name:"Run 06", price:12300,
+    images:["images/running/06-1.jpg", "images/running/06-2.jpg", "images/running/06-3.jpg", "images/running/06-4.jpg"] },
+  { id:"running-07", name:"Run 07", price:9800,
+    images:["images/running/07-1.jpg", "images/running/07-2.jpg", "images/running/07-3.jpg", "images/running/07-4.jpg"] },
+  { id:"running-08", name:"Run 08", price:10300,
+    images:["images/running/08-1.jpg", "images/running/08-2.jpg", "images/running/08-3.jpg", "images/running/08-4.jpg"] },
+  { id:"running-09", name:"Run 09", price:10800,
+    images:["images/running/09-1.jpg", "images/running/09-2.jpg", "images/running/09-3.jpg", "images/running/09-4.jpg"] },
+  { id:"running-10", name:"Run 10", price:11300,
+    images:["images/running/10-1.jpg", "images/running/10-2.jpg", "images/running/10-3.jpg", "images/running/10-4.jpg"] },
+  { id:"running-11", name:"Run 11", price:11800,
+    images:["images/running/11-1.jpg", "images/running/11-2.jpg", "images/running/11-3.jpg", "images/running/11-4.jpg"] },
+  { id:"running-12", name:"Run 12", price:12300,
+    images:["images/running/12-1.jpg", "images/running/12-2.jpg", "images/running/12-3.jpg", "images/running/12-4.jpg"] },
+  { id:"running-13", name:"Run 13", price:9800,
+    images:["images/running/13-1.jpg", "images/running/13-2.jpg", "images/running/13-3.jpg", "images/running/13-4.jpg"] },
+  { id:"running-14", name:"Run 14", price:10300,
+    images:["images/running/14-1.jpg", "images/running/14-2.jpg", "images/running/14-3.jpg", "images/running/14-4.jpg"] },
+  { id:"running-15", name:"Run 15", price:10800,
+    images:["images/running/15-1.jpg", "images/running/15-2.jpg", "images/running/15-3.jpg", "images/running/15-4.jpg"] },
+  { id:"running-16", name:"Run 16", price:11300,
+    images:["images/running/16-1.jpg", "images/running/16-2.jpg", "images/running/16-3.jpg", "images/running/16-4.jpg"] },
+  { id:"running-17", name:"Run 17", price:11800,
+    images:["images/running/17-1.jpg", "images/running/17-2.jpg", "images/running/17-3.jpg", "images/running/17-4.jpg"] },
+  { id:"running-18", name:"Run 18", price:12300,
+    images:["images/running/18-1.jpg", "images/running/18-2.jpg", "images/running/18-3.jpg", "images/running/18-4.jpg"] },
+  { id:"running-19", name:"Run 19", price:9800,
+    images:["images/running/19-1.jpg", "images/running/19-2.jpg", "images/running/19-3.jpg", "images/running/19-4.jpg"] },
+  { id:"running-20", name:"Run 20", price:10300,
+    images:["images/running/20-1.jpg", "images/running/20-2.jpg", "images/running/20-3.jpg", "images/running/20-4.jpg"] },
+  { id:"running-21", name:"Run 21", price:10800,
+    images:["images/running/21-1.jpg", "images/running/21-2.jpg", "images/running/21-3.jpg", "images/running/21-4.jpg"] },
+  { id:"running-22", name:"Run 22", price:11300,
+    images:["images/running/22-1.jpg", "images/running/22-2.jpg", "images/running/22-3.jpg", "images/running/22-4.jpg"] },
+  { id:"running-23", name:"Run 23", price:11800,
+    images:["images/running/23-1.jpg", "images/running/23-2.jpg", "images/running/23-3.jpg", "images/running/23-4.jpg"] },
+  { id:"running-24", name:"Run 24", price:12300,
+    images:["images/running/24-1.jpg", "images/running/24-2.jpg", "images/running/24-3.jpg", "images/running/24-4.jpg"] },
+  { id:"running-25", name:"Run 25", price:9800,
+    images:["images/running/25-1.jpg", "images/running/25-2.jpg", "images/running/25-3.jpg", "images/running/25-4.jpg"] },
+  { id:"running-26", name:"Run 26", price:10300,
+    images:["images/running/26-1.jpg", "images/running/26-2.jpg", "images/running/26-3.jpg", "images/running/26-4.jpg"] },
+  { id:"running-27", name:"Run 27", price:10800,
+    images:["images/running/27-1.jpg", "images/running/27-2.jpg", "images/running/27-3.jpg", "images/running/27-4.jpg"] },
+  { id:"running-28", name:"Run 28", price:11300,
+    images:["images/running/28-1.jpg", "images/running/28-2.jpg", "images/running/28-3.jpg", "images/running/28-4.jpg"] },
+  { id:"running-29", name:"Run 29", price:11800,
+    images:["images/running/29-1.jpg", "images/running/29-2.jpg", "images/running/29-3.jpg", "images/running/29-4.jpg"] },
+  { id:"running-30", name:"Run 30", price:12300,
+    images:["images/running/30-1.jpg", "images/running/30-2.jpg", "images/running/30-3.jpg", "images/running/30-4.jpg"] },
+];
+
+/* أحذية الرياضة: 30 بطاقة
+   price  = السعر بالدينار (أرقام فقط)
+   name   = اسم الحذاء
+   images = أربع صور. ضع ملفاتك في images/sport/ بنفس الأسماء
+            (01-1.jpg ... 01-4.jpg) أو اكتب مساراً أو رابطاً آخر.
+   لا تغيّر id. */
+window.PRODUCTS = window.PRODUCTS || {};
+window.PRODUCTS.sport = [
+  { id:"sport-01", name:"Sport 01", price:8900,
+    images:["images/sport/01-1.jpg", "images/sport/01-2.jpg", "images/sport/01-3.jpg", "images/sport/01-4.jpg"] },
+  { id:"sport-02", name:"Sport 02", price:9400,
+    images:["images/sport/02-1.jpg", "images/sport/02-2.jpg", "images/sport/02-3.jpg", "images/sport/02-4.jpg"] },
+  { id:"sport-03", name:"Sport 03", price:9900,
+    images:["images/sport/03-1.jpg", "images/sport/03-2.jpg", "images/sport/03-3.jpg", "images/sport/03-4.jpg"] },
+  { id:"sport-04", name:"Sport 04", price:10400,
+    images:["images/sport/04-1.jpg", "images/sport/04-2.jpg", "images/sport/04-3.jpg", "images/sport/04-4.jpg"] },
+  { id:"sport-05", name:"Sport 05", price:10900,
+    images:["images/sport/05-1.jpg", "images/sport/05-2.jpg", "images/sport/05-3.jpg", "images/sport/05-4.jpg"] },
+  { id:"sport-06", name:"Sport 06", price:11400,
+    images:["images/sport/06-1.jpg", "images/sport/06-2.jpg", "images/sport/06-3.jpg", "images/sport/06-4.jpg"] },
+  { id:"sport-07", name:"Sport 07", price:8900,
+    images:["images/sport/07-1.jpg", "images/sport/07-2.jpg", "images/sport/07-3.jpg", "images/sport/07-4.jpg"] },
+  { id:"sport-08", name:"Sport 08", price:9400,
+    images:["images/sport/08-1.jpg", "images/sport/08-2.jpg", "images/sport/08-3.jpg", "images/sport/08-4.jpg"] },
+  { id:"sport-09", name:"Sport 09", price:9900,
+    images:["images/sport/09-1.jpg", "images/sport/09-2.jpg", "images/sport/09-3.jpg", "images/sport/09-4.jpg"] },
+  { id:"sport-10", name:"Sport 10", price:10400,
+    images:["images/sport/10-1.jpg", "images/sport/10-2.jpg", "images/sport/10-3.jpg", "images/sport/10-4.jpg"] },
+  { id:"sport-11", name:"Sport 11", price:10900,
+    images:["images/sport/11-1.jpg", "images/sport/11-2.jpg", "images/sport/11-3.jpg", "images/sport/11-4.jpg"] },
+  { id:"sport-12", name:"Sport 12", price:11400,
+    images:["images/sport/12-1.jpg", "images/sport/12-2.jpg", "images/sport/12-3.jpg", "images/sport/12-4.jpg"] },
+  { id:"sport-13", name:"Sport 13", price:8900,
+    images:["images/sport/13-1.jpg", "images/sport/13-2.jpg", "images/sport/13-3.jpg", "images/sport/13-4.jpg"] },
+  { id:"sport-14", name:"Sport 14", price:9400,
+    images:["images/sport/14-1.jpg", "images/sport/14-2.jpg", "images/sport/14-3.jpg", "images/sport/14-4.jpg"] },
+  { id:"sport-15", name:"Sport 15", price:9900,
+    images:["images/sport/15-1.jpg", "images/sport/15-2.jpg", "images/sport/15-3.jpg", "images/sport/15-4.jpg"] },
+  { id:"sport-16", name:"Sport 16", price:10400,
+    images:["images/sport/16-1.jpg", "images/sport/16-2.jpg", "images/sport/16-3.jpg", "images/sport/16-4.jpg"] },
+  { id:"sport-17", name:"Sport 17", price:10900,
+    images:["images/sport/17-1.jpg", "images/sport/17-2.jpg", "images/sport/17-3.jpg", "images/sport/17-4.jpg"] },
+  { id:"sport-18", name:"Sport 18", price:11400,
+    images:["images/sport/18-1.jpg", "images/sport/18-2.jpg", "images/sport/18-3.jpg", "images/sport/18-4.jpg"] },
+  { id:"sport-19", name:"Sport 19", price:8900,
+    images:["images/sport/19-1.jpg", "images/sport/19-2.jpg", "images/sport/19-3.jpg", "images/sport/19-4.jpg"] },
+  { id:"sport-20", name:"Sport 20", price:9400,
+    images:["images/sport/20-1.jpg", "images/sport/20-2.jpg", "images/sport/20-3.jpg", "images/sport/20-4.jpg"] },
+  { id:"sport-21", name:"Sport 21", price:9900,
+    images:["images/sport/21-1.jpg", "images/sport/21-2.jpg", "images/sport/21-3.jpg", "images/sport/21-4.jpg"] },
+  { id:"sport-22", name:"Sport 22", price:10400,
+    images:["images/sport/22-1.jpg", "images/sport/22-2.jpg", "images/sport/22-3.jpg", "images/sport/22-4.jpg"] },
+  { id:"sport-23", name:"Sport 23", price:10900,
+    images:["images/sport/23-1.jpg", "images/sport/23-2.jpg", "images/sport/23-3.jpg", "images/sport/23-4.jpg"] },
+  { id:"sport-24", name:"Sport 24", price:11400,
+    images:["images/sport/24-1.jpg", "images/sport/24-2.jpg", "images/sport/24-3.jpg", "images/sport/24-4.jpg"] },
+  { id:"sport-25", name:"Sport 25", price:8900,
+    images:["images/sport/25-1.jpg", "images/sport/25-2.jpg", "images/sport/25-3.jpg", "images/sport/25-4.jpg"] },
+  { id:"sport-26", name:"Sport 26", price:9400,
+    images:["images/sport/26-1.jpg", "images/sport/26-2.jpg", "images/sport/26-3.jpg", "images/sport/26-4.jpg"] },
+  { id:"sport-27", name:"Sport 27", price:9900,
+    images:["images/sport/27-1.jpg", "images/sport/27-2.jpg", "images/sport/27-3.jpg", "images/sport/27-4.jpg"] },
+  { id:"sport-28", name:"Sport 28", price:10400,
+    images:["images/sport/28-1.jpg", "images/sport/28-2.jpg", "images/sport/28-3.jpg", "images/sport/28-4.jpg"] },
+  { id:"sport-29", name:"Sport 29", price:10900,
+    images:["images/sport/29-1.jpg", "images/sport/29-2.jpg", "images/sport/29-3.jpg", "images/sport/29-4.jpg"] },
+  { id:"sport-30", name:"Sport 30", price:11400,
+    images:["images/sport/30-1.jpg", "images/sport/30-2.jpg", "images/sport/30-3.jpg", "images/sport/30-4.jpg"] },
+];
+
+/* أحذية العادية: 30 بطاقة
+   price  = السعر بالدينار (أرقام فقط)
+   name   = اسم الحذاء
+   images = أربع صور. ضع ملفاتك في images/casual/ بنفس الأسماء
+            (01-1.jpg ... 01-4.jpg) أو اكتب مساراً أو رابطاً آخر.
+   لا تغيّر id. */
+window.PRODUCTS = window.PRODUCTS || {};
+window.PRODUCTS.casual = [
+  { id:"casual-01", name:"Street 01", price:7200,
+    images:["images/casual/01-1.jpg", "images/casual/01-2.jpg", "images/casual/01-3.jpg", "images/casual/01-4.jpg"] },
+  { id:"casual-02", name:"Street 02", price:7700,
+    images:["images/casual/02-1.jpg", "images/casual/02-2.jpg", "images/casual/02-3.jpg", "images/casual/02-4.jpg"] },
+  { id:"casual-03", name:"Street 03", price:8200,
+    images:["images/casual/03-1.jpg", "images/casual/03-2.jpg", "images/casual/03-3.jpg", "images/casual/03-4.jpg"] },
+  { id:"casual-04", name:"Street 04", price:8700,
+    images:["images/casual/04-1.jpg", "images/casual/04-2.jpg", "images/casual/04-3.jpg", "images/casual/04-4.jpg"] },
+  { id:"casual-05", name:"Street 05", price:9200,
+    images:["images/casual/05-1.jpg", "images/casual/05-2.jpg", "images/casual/05-3.jpg", "images/casual/05-4.jpg"] },
+  { id:"casual-06", name:"Street 06", price:9700,
+    images:["images/casual/06-1.jpg", "images/casual/06-2.jpg", "images/casual/06-3.jpg", "images/casual/06-4.jpg"] },
+  { id:"casual-07", name:"Street 07", price:7200,
+    images:["images/casual/07-1.jpg", "images/casual/07-2.jpg", "images/casual/07-3.jpg", "images/casual/07-4.jpg"] },
+  { id:"casual-08", name:"Street 08", price:7700,
+    images:["images/casual/08-1.jpg", "images/casual/08-2.jpg", "images/casual/08-3.jpg", "images/casual/08-4.jpg"] },
+  { id:"casual-09", name:"Street 09", price:8200,
+    images:["images/casual/09-1.jpg", "images/casual/09-2.jpg", "images/casual/09-3.jpg", "images/casual/09-4.jpg"] },
+  { id:"casual-10", name:"Street 10", price:8700,
+    images:["images/casual/10-1.jpg", "images/casual/10-2.jpg", "images/casual/10-3.jpg", "images/casual/10-4.jpg"] },
+  { id:"casual-11", name:"Street 11", price:9200,
+    images:["images/casual/11-1.jpg", "images/casual/11-2.jpg", "images/casual/11-3.jpg", "images/casual/11-4.jpg"] },
+  { id:"casual-12", name:"Street 12", price:9700,
+    images:["images/casual/12-1.jpg", "images/casual/12-2.jpg", "images/casual/12-3.jpg", "images/casual/12-4.jpg"] },
+  { id:"casual-13", name:"Street 13", price:7200,
+    images:["images/casual/13-1.jpg", "images/casual/13-2.jpg", "images/casual/13-3.jpg", "images/casual/13-4.jpg"] },
+  { id:"casual-14", name:"Street 14", price:7700,
+    images:["images/casual/14-1.jpg", "images/casual/14-2.jpg", "images/casual/14-3.jpg", "images/casual/14-4.jpg"] },
+  { id:"casual-15", name:"Street 15", price:8200,
+    images:["images/casual/15-1.jpg", "images/casual/15-2.jpg", "images/casual/15-3.jpg", "images/casual/15-4.jpg"] },
+  { id:"casual-16", name:"Street 16", price:8700,
+    images:["images/casual/16-1.jpg", "images/casual/16-2.jpg", "images/casual/16-3.jpg", "images/casual/16-4.jpg"] },
+  { id:"casual-17", name:"Street 17", price:9200,
+    images:["images/casual/17-1.jpg", "images/casual/17-2.jpg", "images/casual/17-3.jpg", "images/casual/17-4.jpg"] },
+  { id:"casual-18", name:"Street 18", price:9700,
+    images:["images/casual/18-1.jpg", "images/casual/18-2.jpg", "images/casual/18-3.jpg", "images/casual/18-4.jpg"] },
+  { id:"casual-19", name:"Street 19", price:7200,
+    images:["images/casual/19-1.jpg", "images/casual/19-2.jpg", "images/casual/19-3.jpg", "images/casual/19-4.jpg"] },
+  { id:"casual-20", name:"Street 20", price:7700,
+    images:["images/casual/20-1.jpg", "images/casual/20-2.jpg", "images/casual/20-3.jpg", "images/casual/20-4.jpg"] },
+  { id:"casual-21", name:"Street 21", price:8200,
+    images:["images/casual/21-1.jpg", "images/casual/21-2.jpg", "images/casual/21-3.jpg", "images/casual/21-4.jpg"] },
+  { id:"casual-22", name:"Street 22", price:8700,
+    images:["images/casual/22-1.jpg", "images/casual/22-2.jpg", "images/casual/22-3.jpg", "images/casual/22-4.jpg"] },
+  { id:"casual-23", name:"Street 23", price:9200,
+    images:["images/casual/23-1.jpg", "images/casual/23-2.jpg", "images/casual/23-3.jpg", "images/casual/23-4.jpg"] },
+  { id:"casual-24", name:"Street 24", price:9700,
+    images:["images/casual/24-1.jpg", "images/casual/24-2.jpg", "images/casual/24-3.jpg", "images/casual/24-4.jpg"] },
+  { id:"casual-25", name:"Street 25", price:7200,
+    images:["images/casual/25-1.jpg", "images/casual/25-2.jpg", "images/casual/25-3.jpg", "images/casual/25-4.jpg"] },
+  { id:"casual-26", name:"Street 26", price:7700,
+    images:["images/casual/26-1.jpg", "images/casual/26-2.jpg", "images/casual/26-3.jpg", "images/casual/26-4.jpg"] },
+  { id:"casual-27", name:"Street 27", price:8200,
+    images:["images/casual/27-1.jpg", "images/casual/27-2.jpg", "images/casual/27-3.jpg", "images/casual/27-4.jpg"] },
+  { id:"casual-28", name:"Street 28", price:8700,
+    images:["images/casual/28-1.jpg", "images/casual/28-2.jpg", "images/casual/28-3.jpg", "images/casual/28-4.jpg"] },
+  { id:"casual-29", name:"Street 29", price:9200,
+    images:["images/casual/29-1.jpg", "images/casual/29-2.jpg", "images/casual/29-3.jpg", "images/casual/29-4.jpg"] },
+  { id:"casual-30", name:"Street 30", price:9700,
+    images:["images/casual/30-1.jpg", "images/casual/30-2.jpg", "images/casual/30-3.jpg", "images/casual/30-4.jpg"] },
+];
+
+/* أحذية الكلاسيكية: 30 بطاقة
+   price  = السعر بالدينار (أرقام فقط)
+   name   = اسم الحذاء
+   images = أربع صور. ضع ملفاتك في images/classic/ بنفس الأسماء
+            (01-1.jpg ... 01-4.jpg) أو اكتب مساراً أو رابطاً آخر.
+   لا تغيّر id. */
+window.PRODUCTS = window.PRODUCTS || {};
+window.PRODUCTS.classic = [
+  { id:"classic-01", name:"Classic 01", price:10500,
+    images:["images/classic/01-1.jpg", "images/classic/01-2.jpg", "images/classic/01-3.jpg", "images/classic/01-4.jpg"] },
+  { id:"classic-02", name:"Classic 02", price:11000,
+    images:["images/classic/02-1.jpg", "images/classic/02-2.jpg", "images/classic/02-3.jpg", "images/classic/02-4.jpg"] },
+  { id:"classic-03", name:"Classic 03", price:11500,
+    images:["images/classic/03-1.jpg", "images/classic/03-2.jpg", "images/classic/03-3.jpg", "images/classic/03-4.jpg"] },
+  { id:"classic-04", name:"Classic 04", price:12000,
+    images:["images/classic/04-1.jpg", "images/classic/04-2.jpg", "images/classic/04-3.jpg", "images/classic/04-4.jpg"] },
+  { id:"classic-05", name:"Classic 05", price:12500,
+    images:["images/classic/05-1.jpg", "images/classic/05-2.jpg", "images/classic/05-3.jpg", "images/classic/05-4.jpg"] },
+  { id:"classic-06", name:"Classic 06", price:13000,
+    images:["images/classic/06-1.jpg", "images/classic/06-2.jpg", "images/classic/06-3.jpg", "images/classic/06-4.jpg"] },
+  { id:"classic-07", name:"Classic 07", price:10500,
+    images:["images/classic/07-1.jpg", "images/classic/07-2.jpg", "images/classic/07-3.jpg", "images/classic/07-4.jpg"] },
+  { id:"classic-08", name:"Classic 08", price:11000,
+    images:["images/classic/08-1.jpg", "images/classic/08-2.jpg", "images/classic/08-3.jpg", "images/classic/08-4.jpg"] },
+  { id:"classic-09", name:"Classic 09", price:11500,
+    images:["images/classic/09-1.jpg", "images/classic/09-2.jpg", "images/classic/09-3.jpg", "images/classic/09-4.jpg"] },
+  { id:"classic-10", name:"Classic 10", price:12000,
+    images:["images/classic/10-1.jpg", "images/classic/10-2.jpg", "images/classic/10-3.jpg", "images/classic/10-4.jpg"] },
+  { id:"classic-11", name:"Classic 11", price:12500,
+    images:["images/classic/11-1.jpg", "images/classic/11-2.jpg", "images/classic/11-3.jpg", "images/classic/11-4.jpg"] },
+  { id:"classic-12", name:"Classic 12", price:13000,
+    images:["images/classic/12-1.jpg", "images/classic/12-2.jpg", "images/classic/12-3.jpg", "images/classic/12-4.jpg"] },
+  { id:"classic-13", name:"Classic 13", price:10500,
+    images:["images/classic/13-1.jpg", "images/classic/13-2.jpg", "images/classic/13-3.jpg", "images/classic/13-4.jpg"] },
+  { id:"classic-14", name:"Classic 14", price:11000,
+    images:["images/classic/14-1.jpg", "images/classic/14-2.jpg", "images/classic/14-3.jpg", "images/classic/14-4.jpg"] },
+  { id:"classic-15", name:"Classic 15", price:11500,
+    images:["images/classic/15-1.jpg", "images/classic/15-2.jpg", "images/classic/15-3.jpg", "images/classic/15-4.jpg"] },
+  { id:"classic-16", name:"Classic 16", price:12000,
+    images:["images/classic/16-1.jpg", "images/classic/16-2.jpg", "images/classic/16-3.jpg", "images/classic/16-4.jpg"] },
+  { id:"classic-17", name:"Classic 17", price:12500,
+    images:["images/classic/17-1.jpg", "images/classic/17-2.jpg", "images/classic/17-3.jpg", "images/classic/17-4.jpg"] },
+  { id:"classic-18", name:"Classic 18", price:13000,
+    images:["images/classic/18-1.jpg", "images/classic/18-2.jpg", "images/classic/18-3.jpg", "images/classic/18-4.jpg"] },
+  { id:"classic-19", name:"Classic 19", price:10500,
+    images:["images/classic/19-1.jpg", "images/classic/19-2.jpg", "images/classic/19-3.jpg", "images/classic/19-4.jpg"] },
+  { id:"classic-20", name:"Classic 20", price:11000,
+    images:["images/classic/20-1.jpg", "images/classic/20-2.jpg", "images/classic/20-3.jpg", "images/classic/20-4.jpg"] },
+  { id:"classic-21", name:"Classic 21", price:11500,
+    images:["images/classic/21-1.jpg", "images/classic/21-2.jpg", "images/classic/21-3.jpg", "images/classic/21-4.jpg"] },
+  { id:"classic-22", name:"Classic 22", price:12000,
+    images:["images/classic/22-1.jpg", "images/classic/22-2.jpg", "images/classic/22-3.jpg", "images/classic/22-4.jpg"] },
+  { id:"classic-23", name:"Classic 23", price:12500,
+    images:["images/classic/23-1.jpg", "images/classic/23-2.jpg", "images/classic/23-3.jpg", "images/classic/23-4.jpg"] },
+  { id:"classic-24", name:"Classic 24", price:13000,
+    images:["images/classic/24-1.jpg", "images/classic/24-2.jpg", "images/classic/24-3.jpg", "images/classic/24-4.jpg"] },
+  { id:"classic-25", name:"Classic 25", price:10500,
+    images:["images/classic/25-1.jpg", "images/classic/25-2.jpg", "images/classic/25-3.jpg", "images/classic/25-4.jpg"] },
+  { id:"classic-26", name:"Classic 26", price:11000,
+    images:["images/classic/26-1.jpg", "images/classic/26-2.jpg", "images/classic/26-3.jpg", "images/classic/26-4.jpg"] },
+  { id:"classic-27", name:"Classic 27", price:11500,
+    images:["images/classic/27-1.jpg", "images/classic/27-2.jpg", "images/classic/27-3.jpg", "images/classic/27-4.jpg"] },
+  { id:"classic-28", name:"Classic 28", price:12000,
+    images:["images/classic/28-1.jpg", "images/classic/28-2.jpg", "images/classic/28-3.jpg", "images/classic/28-4.jpg"] },
+  { id:"classic-29", name:"Classic 29", price:12500,
+    images:["images/classic/29-1.jpg", "images/classic/29-2.jpg", "images/classic/29-3.jpg", "images/classic/29-4.jpg"] },
+  { id:"classic-30", name:"Classic 30", price:13000,
+    images:["images/classic/30-1.jpg", "images/classic/30-2.jpg", "images/classic/30-3.jpg", "images/classic/30-4.jpg"] },
+];
+
+(()=>{
+const T={"ar": {"brand_shoes": "الأحذية", "shop_link": "المتجر", "guide": "دليل المقاسات", "shop_btn": "تسوّق", "run": "الجري", "casual": "أحذية عادية", "boot": "البوت", "classic": "أحذية كلاسيكية", "all": "الكل", "bag": "السلة", "h_atlas": "Atlas Run. خفّة تتحرك معك.", "p_atlas": "حذاء جري بنعل مقوّس وواجهة شبكية.", "buy_now": "اشترِ الآن", "all_models": "كل الموديلات", "h_sahara": "Sahara Boot. للطرق الصعبة.", "p_sahara": "ساق مرتفعة ونعل سميك مسنّن.", "pick_size": "اختر مقاسك", "p_casbah": "بساطة تليق بكل يوم.", "p_medina": "أناقة بلا أربطة.", "buy": "اشترِ", "choose": "اختر حذاءك.", "search": "ابحث عن موديل", "h_size": "اعرف مقاسك.", "p_size": "قف على ورقة، علّم طرف الكعب وأطول إصبع، ثم قِس المسافة. القيم تقريبية.", "foot": "طول القدم (سم)", "eu": "المقاس الأوروبي", "f_shop": "المتجر", "f_run": "أحذية الجري", "f_help": "المساعدة", "f_contact": "تواصل معنا", "phone": "الهاتف", "address": "العنوان", "soon": "يُضاف لاحقاً", "legal": "© 2026 MA Store", "colors": "عدد الألوان", "color": "اللون", "size": "المقاس", "add": "أضف إلى السلة", "pick_first": "اختر المقاس أولاً", "cart": "سلتك", "demo": "هذه نسخة تجريبية ولا ترسل الطلبات. يمكنك نسخ ملخص طلبك.", "copy": "نسخ ملخص الطلب", "copied": "تم النسخ", "select_copy": "حدّد النص وانسخه", "total": "المجموع", "empty_cart": "سلتك فارغة. اختر موديلاً ومقاساً لتبدأ.", "no_result": "لا يوجد موديل بهذا الاسم. جرّب كلمة أخرى أو اختر «الكل».", "close": "إغلاق", "inc": "زيادة", "dec": "إنقاص", "order": "طلب من MA Store", "qty": "الكمية", "summary": "ملخص الطلب", "view": "عرض", "drawing": "رسم حذاء", "home_h": "اختر القسم الذي يناسبك.", "home_p": "أربعة أقسام، وفي كل قسم تشكيلة كاملة.", "running": "أحذية الجري", "sport": "أحذية رياضية", "d_running": "خفيفة للمسافات.", "d_sport": "للتمرين والحركة.", "d_casual": "راحة كل يوم.", "d_classic": "للمكتب والمناسبات.", "browse": "تصفّح القسم", "home": "الرئيسية", "count": "موديل", "order_now": "اطلب", "how_h": "اطلب عبر واتساب.", "how_p": "أضف أحذيتك إلى السلة، اكتب معلومات التوصيل، ثم أرسل الرسالة الجاهزة.", "fullname": "الاسم الكامل", "tel": "رقم الهاتف", "wilaya": "الولاية", "pick_wilaya": "اختر الولاية", "commune": "البلدية والعنوان", "method": "طريقة التوصيل", "to_home": "إلى المنزل", "to_office": "إلى مكتب التوصيل", "delivery": "التوصيل", "tbc": "يُحدد عند التأكيد", "send": "إرسال الطلب عبر واتساب", "wa_note": "يفتح واتساب والرسالة جاهزة، اضغط «إرسال» هناك ليصلنا طلبك.", "missing": "أكمل الاسم ورقم الهاتف والولاية والعنوان.", "photo": "صورة", "added": "أضيف إلى السلة"}, "fr": {"brand_shoes": "Chaussures", "shop_link": "Boutique", "guide": "Guide des tailles", "shop_btn": "Acheter", "run": "Running", "casual": "Casual", "boot": "Bottes", "classic": "Classique", "all": "Tout", "bag": "Panier", "h_atlas": "Atlas Run. La légèreté qui vous suit.", "p_atlas": "Chaussure de course à semelle incurvée et tige en mesh.", "buy_now": "Acheter", "all_models": "Tous les modèles", "h_sahara": "Sahara Boot. Pour les chemins difficiles.", "p_sahara": "Tige montante et semelle épaisse crantée.", "pick_size": "Choisir ma pointure", "p_casbah": "La simplicité de tous les jours.", "p_medina": "L’élégance sans lacets.", "buy": "Acheter", "choose": "Choisissez votre paire.", "search": "Rechercher un modèle", "h_size": "Trouvez votre pointure.", "p_size": "Posez le pied sur une feuille, marquez le talon et l’orteil le plus long, puis mesurez. Valeurs indicatives.", "foot": "Longueur du pied (cm)", "eu": "Pointure EU", "f_shop": "Boutique", "f_run": "Chaussures de running", "f_help": "Aide", "f_contact": "Contact", "phone": "Téléphone", "address": "Adresse", "soon": "À ajouter", "legal": "© 2026 MA Store", "colors": "Coloris", "color": "Couleur", "size": "Pointure", "add": "Ajouter au panier", "pick_first": "Choisissez d’abord une pointure", "cart": "Votre panier", "demo": "Version de démonstration : aucune commande n’est envoyée. Vous pouvez copier le récapitulatif.", "copy": "Copier le récapitulatif", "copied": "Copié", "select_copy": "Sélectionnez et copiez", "total": "Total", "empty_cart": "Votre panier est vide. Choisissez un modèle et une pointure.", "no_result": "Aucun modèle trouvé. Essayez un autre mot ou choisissez « Tout ».", "close": "Fermer", "inc": "Augmenter", "dec": "Diminuer", "order": "Commande MA Store", "qty": "Qté", "summary": "Récapitulatif de la commande", "view": "Voir", "drawing": "Illustration de chaussure", "home_h": "Choisissez votre univers.", "home_p": "Quatre collections, chacune avec son propre choix.", "running": "Running", "sport": "Sport", "d_running": "Légères pour la distance.", "d_sport": "Pour l’entraînement.", "d_casual": "Le confort au quotidien.", "d_classic": "Pour le bureau et les occasions.", "browse": "Voir la collection", "home": "Accueil", "count": "modèles", "order_now": "Commander", "how_h": "Commandez sur WhatsApp.", "how_p": "Ajoutez vos chaussures, renseignez la livraison, puis envoyez le message prêt.", "fullname": "Nom complet", "tel": "Numéro de téléphone", "wilaya": "Wilaya", "pick_wilaya": "Choisir la wilaya", "commune": "Commune et adresse", "method": "Mode de livraison", "to_home": "À domicile", "to_office": "Au bureau de livraison", "delivery": "Livraison", "tbc": "à confirmer", "send": "Envoyer sur WhatsApp", "wa_note": "WhatsApp s’ouvre avec le message prêt : appuyez sur « Envoyer ».", "missing": "Indiquez le nom, le téléphone, la wilaya et l’adresse.", "photo": "Photo", "added": "Ajouté au panier"}, "en": {"brand_shoes": "Shoes", "shop_link": "Store", "guide": "Size guide", "shop_btn": "Shop", "run": "Running", "casual": "Casual", "boot": "Boots", "classic": "Classic", "all": "All", "bag": "Bag", "h_atlas": "Atlas Run. Light on every step.", "p_atlas": "A running shoe with a curved sole and mesh upper.", "buy_now": "Buy now", "all_models": "All models", "h_sahara": "Sahara Boot. Built for rough roads.", "p_sahara": "High shaft, thick lugged sole.", "pick_size": "Choose your size", "p_casbah": "Simple enough for every day.", "p_medina": "Smart without laces.", "buy": "Buy", "choose": "Choose your pair.", "search": "Search models", "h_size": "Find your size.", "p_size": "Stand on a sheet of paper, mark your heel and longest toe, then measure. Values are approximate.", "foot": "Foot length (cm)", "eu": "EU size", "f_shop": "Store", "f_run": "Running shoes", "f_help": "Help", "f_contact": "Contact", "phone": "Phone", "address": "Address", "soon": "Coming soon", "legal": "© 2026 MA Store", "colors": "Colours", "color": "Colour", "size": "Size", "add": "Add to bag", "pick_first": "Choose a size first", "cart": "Your bag", "demo": "This is a demo and does not send orders. You can copy your order summary.", "copy": "Copy order summary", "copied": "Copied", "select_copy": "Select the text and copy", "total": "Total", "empty_cart": "Your bag is empty. Pick a model and a size to start.", "no_result": "No model matches. Try another word or choose “All”.", "close": "Close", "inc": "Increase", "dec": "Decrease", "order": "MA Store order", "qty": "Qty", "summary": "Order summary", "view": "View", "drawing": "Shoe illustration", "home_h": "Choose your section.", "home_p": "Four collections, each with its own range.", "running": "Running", "sport": "Sport", "d_running": "Light for distance.", "d_sport": "Made for training.", "d_casual": "Everyday comfort.", "d_classic": "For work and occasions.", "browse": "Browse", "home": "Home", "count": "models", "order_now": "Order", "how_h": "Order on WhatsApp.", "how_p": "Add your shoes, fill in delivery details, then send the ready-made message.", "fullname": "Full name", "tel": "Phone number", "wilaya": "Wilaya", "pick_wilaya": "Choose wilaya", "commune": "Commune and address", "method": "Delivery method", "to_home": "Home delivery", "to_office": "Pickup office", "delivery": "Delivery", "tbc": "to be confirmed", "send": "Send on WhatsApp", "wa_note": "WhatsApp opens with your message ready. Press send there.", "missing": "Fill in name, phone, wilaya and address.", "photo": "Photo", "added": "Added to bag"}};
+const W=[["أدرار", "Adrar"], ["الشلف", "Chlef"], ["الأغواط", "Laghouat"], ["أم البواقي", "Oum El Bouaghi"], ["باتنة", "Batna"], ["بجاية", "Béjaïa"], ["بسكرة", "Biskra"], ["بشار", "Béchar"], ["البليدة", "Blida"], ["البويرة", "Bouira"], ["تمنراست", "Tamanrasset"], ["تبسة", "Tébessa"], ["تلمسان", "Tlemcen"], ["تيارت", "Tiaret"], ["تيزي وزو", "Tizi Ouzou"], ["الجزائر", "Alger"], ["الجلفة", "Djelfa"], ["جيجل", "Jijel"], ["سطيف", "Sétif"], ["سعيدة", "Saïda"], ["سكيكدة", "Skikda"], ["سيدي بلعباس", "Sidi Bel Abbès"], ["عنابة", "Annaba"], ["قالمة", "Guelma"], ["قسنطينة", "Constantine"], ["المدية", "Médéa"], ["مستغانم", "Mostaganem"], ["المسيلة", "M'Sila"], ["معسكر", "Mascara"], ["ورقلة", "Ouargla"], ["وهران", "Oran"], ["البيض", "El Bayadh"], ["إليزي", "Illizi"], ["برج بوعريريج", "Bordj Bou Arréridj"], ["بومرداس", "Boumerdès"], ["الطارف", "El Tarf"], ["تندوف", "Tindouf"], ["تيسمسيلت", "Tissemsilt"], ["الوادي", "El Oued"], ["خنشلة", "Khenchela"], ["سوق أهراس", "Souk Ahras"], ["تيبازة", "Tipaza"], ["ميلة", "Mila"], ["عين الدفلى", "Aïn Defla"], ["النعامة", "Naâma"], ["عين تموشنت", "Aïn Témouchent"], ["غرداية", "Ghardaïa"], ["غليزان", "Relizane"], ["تيميمون", "Timimoun"], ["برج باجي مختار", "Bordj Badji Mokhtar"], ["أولاد جلال", "Ouled Djellal"], ["بني عباس", "Béni Abbès"], ["عين صالح", "In Salah"], ["عين قزام", "In Guezzam"], ["تقرت", "Touggourt"], ["جانت", "Djanet"], ["المغير", "El M'Ghair"], ["المنيعة", "El Meniaa"], ["أفلو", "Aflou"], ["بريكة", "Barika"], ["القنطرة", "El Kantara"], ["بئر العاتر", "Bir El Ater"], ["العريشة", "El Aricha"], ["قصر الشلالة", "Ksar Chellala"], ["عين وسارة", "Aïn Oussera"], ["مسعد", "Messaad"], ["قصر البخاري", "Ksar El Boukhari"], ["بوسعادة", "Bou Saâda"], ["الأبيض سيدي الشيخ", "El Abiodh Sidi Cheikh"]];
+const C={black:["أسود","#2b2b2f","#57575f","#f2f2f0"],white:["أبيض","#eceae6","#b9b7b2","#ffffff"],sand:["رملي","#c7a57a","#8d6c45","#efe6d6"],navy:["كحلي","#2c3e5e","#8ea0bd","#f1efe9"],red:["أحمر","#b23a32","#2a2a2c","#f4f1ec"],olive:["زيتي","#6b6f45","#3d4027","#d9cdb4"],brown:["بني","#7a4a2b","#452714","#3a2618"],tan:["عسلي","#b5763f","#6e421e","#43301f"],gray:["رمادي","#9a9ca3","#4a4c53","#ffffff"]};
+function shoe(type,key){
+  const [,a,b,s]=C[key];
+  const path=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`;
+  const line=(d,c,w,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+  const stitch=d=>line(d,"#fff",1.4,'stroke-dasharray="3 5" opacity=".65"');
+  const lit=d=>path(d,"url(#shade)");
+  const laces=(pts,c)=>pts.map(([x,y])=>line(`M${x-6} ${y-10}Q${x+8} ${y-3} ${x+13} ${y+9}`,c,6)+`<circle cx="${x+14}" cy="${y+11}" r="2.6" fill="#1d1d1f" opacity=".55"/>`).join("");
+  let g="",U,S;
+  if(type==="run"){
+    U="M34 154C30 130 62 122 104 113C145 102 172 76 204 58C214 53 224 57 229 66C246 96 282 101 310 82C322 62 348 58 358 74C372 98 376 126 372 150C300 172 160 174 34 154Z";
+    S="M30 148C130 166 270 164 373 138C386 150 388 182 350 191C300 197 240 188 170 190C110 194 48 192 32 170C27 162 27 154 30 148Z";
+    g+=path(U,a)+path(U,"url(#mesh)")+lit(U);
+    g+=path("M34 154C32 136 52 126 90 118C92 136 118 150 150 164C105 164 66 160 34 154Z",b);
+    g+=path("M316 82C332 62 352 62 358 74C372 98 376 126 372 150L318 160C330 132 330 108 316 82Z",b);
+    g+=path("M128 152C190 150 250 132 318 100C292 140 230 166 160 164Z",s,'opacity=".92"');
+    g+=laces([[143,101],[164,87],[185,73]],s)+stitch("M100 122C150 112 185 86 207 68");
+    g+=path(S,s)+lit(S);
+    g+=path("M32 170C48 192 110 194 170 190C240 188 300 197 350 191C368 187 378 178 381 168C330 186 260 176 170 180C110 182 60 182 32 170Z",b);
+    g+=line("M70 172C170 180 270 170 362 154",a,3,'opacity=".55"');
+  }else if(type==="court"){
+    U="M36 164C28 140 52 128 100 119C137 112 164 92 196 66C206 58 217 60 223 69C241 95 277 100 306 87C318 68 346 62 357 74C371 92 376 130 373 164Z";
+    S="M31 158H376C382 170 382 190 358 192H58C36 192 27 180 31 158Z";
+    g+=path(U,a)+lit(U);
+    g+=path("M36 164C28 140 52 128 100 119C112 134 108 154 88 164Z",b,'opacity=".55"');
+    g+=path("M308 164C304 134 322 108 367 101C374 122 376 142 373 164Z",b);
+    g+=line("M112 152C180 150 240 138 312 108",s,12)+line("M132 164C200 162 256 152 312 130",b,5);
+    g+=laces([[143,104],[162,90],[181,76]],s)+stitch("M106 124C142 118 170 98 199 74")+stitch("M100 162C112 148 114 134 106 122");
+    g+=path(S,s)+lit(S)+line("M36 173H374",b,2,'opacity=".7"')+stitch("M40 165H368");
+  }else if(type==="boot"){
+    U="M50 166C40 138 72 128 124 119C164 112 186 94 198 36C236 22 298 24 340 36C342 84 350 100 360 122C368 140 368 154 366 166Z";
+    S="M42 160H370L373 184L362 196H338L332 187H308L302 196H276L270 187H246L240 196H150L144 187H122L116 196H92L86 187H64L58 196L44 186Z";
+    g+=path(U,a)+lit(U);
+    g+=path("M197 40C236 22 298 24 340 36L340 55C300 44 236 44 193 58Z",b);
+    g+=path("M50 166C42 142 62 131 100 124C116 138 116 154 102 166Z",b,'opacity=".8"');
+    g+=path("M290 166C290 130 318 114 356 116C368 136 368 154 366 166Z",b,'opacity=".8"');
+    g+=line("M196 62C200 100 192 118 150 134",b,4)+laces([[152,108],[175,96],[189,79],[195,60]],s);
+    g+=stitch("M52 154C120 146 200 148 288 154")+stitch("M322 58C324 90 332 108 350 120")+line("M338 40C352 20 362 36 344 66",b,7);
+    g+=path(S,s==="#ffffff"||key==="black"?"#3a3a3e":b)+lit(S)+line("M46 166H368",s,4);
+  }else{
+    U="M38 172C34 150 70 138 118 128C158 120 182 100 212 94C232 116 290 122 326 100C342 90 362 96 368 120C373 140 372 158 370 172Z";
+    S="M34 168H374C376 178 372 184 364 184H44C36 184 32 176 34 168Z";
+    g+=path(U,a)+lit(U);
+    g+=line("M214 98C236 120 292 126 328 103",b,7);
+    g+=path("M146 118C172 112 190 100 208 96C216 118 214 146 196 170H168C180 146 172 126 146 118Z",b);
+    g+=path("M170 122Q192 116 204 128Q188 134 170 122Z","#f5f5f7",'opacity=".35"');
+    g+=stitch("M62 154C92 134 150 130 160 172")+stitch("M300 172C302 140 322 122 364 122")+line("M78 144C110 132 130 130 152 122",b,2);
+    g+=path(S,s)+lit(S)+path("M284 184H368L364 198H290Z",s)+path("M44 184H190L186 188H52Z",b);
+  }
+  return `<svg viewBox="20 14 374 192" aria-hidden="true">${g}</svg>`;
+}
+
+const CFG=window.CONFIG, CATS=["running","sport","casual","classic"];
+const ALL=CATS.flatMap((c,n)=>(window.PRODUCTS[c]||[]).map((p,i)=>({...p,cat:c,i:i+n})));
+const PAGE=document.body.dataset.page, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+let lang=store.get("ma-lang",CFG.defaultLang); if(!T[lang])lang="ar";
+const t=k=>T[lang][k];
+const money=n=>Number(n).toLocaleString("en-US")+(lang==="ar"?" د.ج":" DA");
+
+/* drawing shown until the photo exists */
+const KIND={running:"run",sport:"run",casual:"court",classic:"loafer"};
+const TONES={running:["navy","gray","red"],sport:["black","olive","red"],casual:["white","sand","navy"],classic:["tan","brown","black"]};
+const VIEWS=["20 14 374 192","20 14 374 192","20 60 230 140","170 40 220 150"];
+function draw(cat,i,v){
+  let svg=shoe(KIND[cat],TONES[cat][i%3]).replace(/viewBox="[^"]*"/,`viewBox="${VIEWS[v]}"`);
+  return v===1?svg.replace("<svg ",'<svg style="transform:scaleX(-1)" '):svg;
+}
+const figure=(cat,i,v,src,temp,alt)=>`<div class="figure">${draw(cat,i,v)}${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"${temp?` data-temp="${esc(temp)}"`:""}>`:temp?`<img src="${esc(temp)}" alt="${esc(alt)}" loading="lazy">`:""}</div>`;
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.closest(".figure"))return;
+  if(im.dataset.temp){im.src=im.dataset.temp;delete im.dataset.temp}else im.remove()},true);
+document.addEventListener("load",e=>{const im=e.target;if(im.tagName==="IMG"&&im.closest(".figure"))im.parentNode.querySelector("svg").style.visibility="hidden"},true);
+
+/* ── shared page frame ── */
+$("#app").innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+  </linearGradient>
+  <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#000" opacity=".13"/></pattern>
+</defs></svg>
+<nav class="global"><div class="wrap">
+  <a class="navlogo brand" href="index.html"><bdi>MA Store</bdi></a>
+  <button class="theme" id="theme" type="button"></button>
+  <button class="bag" id="openCart" type="button"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h12l-1 11H3zM5 6V4a3 3 0 016 0v2"/></svg><span data-i="bag"></span> <b id="count">0</b></button>
+</div></nav>
+<div class="sub"><div class="wrap"><strong id="title"></strong><a class="l" href="index.html" data-i="home"></a>${CATS.map(c=>`<a class="l" href="${c}.html" data-i="${c}"></a>`).join("")}<a class="btn" href="index.html" id="back" data-i="home"></a></div></div>
+<main id="main"></main>
+<footer><div class="wrap"><div class="cols">
+  <div><h3 data-i="f_shop"></h3>${CATS.map(c=>`<a href="${c}.html" data-i="${c}"></a>`).join("")}</div>
+  <div><h3 data-i="f_contact"></h3><a href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">WhatsApp: <bdi dir="ltr">${esc(CFG.phone)}</bdi></a></div>
+</div><p class="legal" data-i="legal"></p></div></footer>
+<div class="dock" id="dock" role="group" aria-label="Language"><i class="thumb" aria-hidden="true"></i>
+  <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">عربي</button></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="cart" style="width:min(600px,calc(100% - 24px))">
+  <div class="dhead"><h2 style="font-size:28px" data-i="cart"></h2><button class="icon" type="button" id="close" data-al="close">×</button></div>
+  <div class="cartbody" id="items"></div>
+  <form class="form" id="form" novalidate>
+    <label><span data-i="fullname"></span><input id="f_name" autocomplete="name"></label>
+    <label><span data-i="tel"></span><input id="f_tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+    <label><span data-i="wilaya"></span><select id="f_wil"></select></label>
+    <label><span data-i="commune"></span><textarea id="f_addr"></textarea></label>
+    <label><span data-i="method"></span><select id="f_how"><option value="home" data-i="to_home"></option><option value="office" data-i="to_office"></option></select></label>
+  </form>
+  <div class="sums" id="sums"></div><p class="err" id="err" hidden data-i="missing"></p>
+  <p class="note" data-i="wa_note"></p>
+  <div class="bar"><a class="btn wa" id="send" target="_blank" rel="noopener" data-i="send"></a></div>
+</dialog>`;
+
+/* logo: your image if it exists, otherwise the name */
+if(CFG.logo){const im=new Image();im.alt="MA Store";im.onload=()=>{$(".navlogo").replaceChildren(im);const l=document.createElement("link");l.rel="icon";l.href=CFG.logo;document.head.append(l)};im.src=CFG.logo}
+
+function main(){
+  const m=$("#main");
+  if(PAGE==="home"){
+    $("#title").textContent=t("brand_shoes");
+    m.innerHTML=`<section class="tile"><div class="wrap"><h1>${t("home_h")}</h1><p class="lead">${t("home_p")}</p></div></section>
+    <div class="cats">${CATS.map((c,n)=>`<section class="tile ${n===1||n===2?"dark":"parch"}"><h2>${t(c)}</h2><p class="lead sec">${t("d_"+c)}</p><div class="cta"><a class="btn" href="${c}.html">${t("browse")}</a></div>${figure(c,0,0,CFG.home[c].image,CFG.home[c].temp,t(c))}</section>`).join("")}</div>
+    <section class="tile"><div class="wrap"><h2>${t("how_h")}</h2><p class="lead">${t("how_p")}</p></div></section>`;
+  }else{
+    const list=ALL.filter(p=>p.cat===PAGE);
+    $("#title").textContent=t(PAGE);
+    m.innerHTML=`<section id="shop" style="padding-block:48px"><div class="wrap"><h2>${t(PAGE)}</h2><p style="text-align:center">${t("d_"+PAGE)} ${list.length} ${t("count")}</p>
+    <div class="tools"><input class="search" id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}"></div>
+    <div class="grid">${list.map(p=>`<article class="card" data-id="${p.id}" data-name="${esc(p.name.toLowerCase())}">
+      <div class="slides">${[0,1,2,3].map(v=>figure(p.cat,p.i,v,p.images[v],"",`${p.name} - ${t("photo")} ${v+1}`)).join("")}</div>
+      <div class="dots">${[0,1,2,3].map(v=>`<button type="button" data-v="${v}" aria-label="${t("photo")} ${v+1}" aria-current="${v===0}"></button>`).join("")}</div>
+      <h3><bdi>${esc(p.name)}</bdi></h3><span class="price">${money(p.price)}</span>
+      <div class="acts"><select aria-label="${t("size")}"><option value="">${t("pick_size")}</option>${CFG.sizes.map(s=>`<option>${s}</option>`).join("")}</select>
+      <button type="button" class="btn" data-add>${t("add")}</button><button type="button" class="btn ghost" data-order>${t("order_now")}</button></div></article>`).join("")}</div></div></section>`;
+    $("#q").oninput=e=>{const q=e.target.value.trim().toLowerCase();$$(".card").forEach(c=>c.hidden=!c.dataset.name.includes(q))};
+    $$(".slides").forEach(s=>s.addEventListener("scroll",()=>{const i=Math.round(s.scrollLeft/s.clientWidth);s.nextElementSibling.querySelectorAll("button").forEach((b,n)=>b.setAttribute("aria-current",n===i))},{passive:true}));
+  }
+}
+
+/* ── bag and WhatsApp order ── */
+const find=id=>ALL.find(p=>p.id===id);
+let cart=store.get("ma-cart2",[]).filter(i=>find(i.id));
+const subtotal=()=>cart.reduce((n,i)=>n+find(i.id).price*i.qty,0);
+function fee(){const w=CFG.deliveryByWilaya[$("#f_wil").value]||CFG.delivery;return w[$("#f_how").value]||0}
+function message(){
+  const w=W[$("#f_wil").value-1], f=fee();
+  return [t("order"),...cart.map(i=>`- ${find(i.id).name} (${t(find(i.id).cat)}) | ${t("size")} ${i.size} | ${t("qty")} ${i.qty} | ${money(find(i.id).price*i.qty)}`),
+  "",`${t("fullname")}: ${$("#f_name").value.trim()}`,`${t("tel")}: ${$("#f_tel").value.trim()}`,
+  `${t("wilaya")}: ${$("#f_wil").value} - ${w?w[lang==="ar"?0:1]:""}`,`${t("commune")}: ${$("#f_addr").value.trim()}`,
+  `${t("delivery")}: ${t("to_"+$("#f_how").value)} (${f?money(f):t("tbc")})`,`${t("total")}: ${money(subtotal()+f)}`].join("\n");
+}
+const valid=()=>cart.length&&$("#f_name").value.trim()&&$("#f_tel").value.replace(/\D/g,"").length>=9&&$("#f_wil").value&&$("#f_addr").value.trim();
+function totals(){
+  const f=fee();
+  $("#sums").innerHTML=cart.length?`<span>${t("delivery")}: ${f?money(f):t("tbc")}</span><strong>${t("total")}: ${money(subtotal()+f)}</strong>`:"";
+  const a=$("#send"); if(valid()){a.href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(message())}`;$("#err").hidden=true}else a.href="#";
+}
+function drawCart(){
+  store.set("ma-cart2",cart);
+  $("#count").textContent=cart.reduce((n,i)=>n+i.qty,0);
+  $("#items").innerHTML=cart.map((i,x)=>{const p=find(i.id);return `<div class="row">${figure(p.cat,p.i,0,p.images[0],"",p.name)}<div><h3><bdi>${esc(p.name)}</bdi></h3><span style="font-size:14px">${t("size")} ${i.size}</span><div class="qty"><button type="button" data-q="1" data-x="${x}" aria-label="${t("inc")}">+</button><span>${i.qty}</span><button type="button" data-q="-1" data-x="${x}" aria-label="${t("dec")}">−</button></div></div><span class="price">${money(p.price*i.qty)}</span></div>`}).join("")||`<p class="empty">${t("empty_cart")}</p>`;
+  totals();
+}
+$("#form").addEventListener("input",totals);
+$("#form").onsubmit=e=>e.preventDefault();
+$("#send").onclick=e=>{totals();if(!valid()){e.preventDefault();$("#err").hidden=false}};
+const openCart=()=>{drawCart();$("#cart").showModal()};
+$("#openCart").onclick=openCart;
+$("#close").onclick=()=>$("#cart").close();
+$("#cart").addEventListener("click",e=>{if(e.target===$("#cart"))$("#cart").close();
+  const b=e.target.closest("[data-q]");if(b){const i=cart[b.dataset.x];i.qty+=+b.dataset.q;if(i.qty<1)cart.splice(b.dataset.x,1);drawCart()}});
+let timer;
+$("#main").addEventListener("click",e=>{
+  const card=e.target.closest(".card");if(!card)return;
+  const dot=e.target.closest("[data-v]");
+  if(dot){const s=card.querySelector(".slides");s.scrollTo({left:dot.dataset.v*s.clientWidth,behavior:"smooth"});return}
+  const order=e.target.closest("[data-order]");if(!order&&!e.target.closest("[data-add]"))return;
+  const sel=card.querySelector("select");
+  if(!sel.value){sel.focus();toast(t("pick_first"));return}
+  const hit=cart.find(i=>i.id===card.dataset.id&&i.size===sel.value);
+  if(!hit)cart.push({id:card.dataset.id,size:sel.value,qty:1});else if(!order)hit.qty++;
+  drawCart(); order?openCart():toast(t("added"));
+});
+function toast(x){const el=$("#toast");el.textContent=x;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,1800)}
+
+/* ── language (drag the glass pill) ── */
+function setLang(l){
+  lang=l;store.set("ma-lang",l);
+  const h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
+  const wil=$("#f_wil").value;
+  $("#f_wil").innerHTML=`<option value="">${t("pick_wilaya")}</option>`+W.map((w,i)=>`<option value="${i+1}">${i+1} - ${w[l==="ar"?0:1]}</option>`).join("");
+  $("#f_wil").value=wil;
+  $$("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+  $$("[data-al]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.al)));
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  $("#back").hidden=PAGE==="home";
+  document.title=PAGE==="home"?"MA Store":`${t(PAGE)} | MA Store`;
+  main();drawCart();
+}
+const ORDER=["en","fr","ar"],dock=$("#dock");
+const place=i=>dock.style.setProperty("--x",i);
+function choose(l){
+  place(ORDER.indexOf(l)); if(l===lang)return;
+  const dir=ORDER.indexOf(l)<ORDER.indexOf(lang)?-1:1;
+  setLang(l);
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    $("#main").animate([{opacity:0,translate:`${dir*40}px 0`},{opacity:1,translate:"0 0"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"});
+}
+let drag=null;
+dock.addEventListener("pointerdown",e=>{drag={x:e.clientX,from:ORDER.indexOf(lang),moved:false};dock.setPointerCapture(e.pointerId)});
+dock.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6){drag.moved=true;dock.classList.add("drag")}if(drag.moved)place(Math.max(0,Math.min(2,drag.from+dx/84)))});
+dock.addEventListener("pointerup",e=>{if(!drag)return;const d=drag,dx=e.clientX-d.x;drag=null;dock.classList.remove("drag");let i;
+  if(d.moved){i=Math.round(d.from+dx/84);if(i===d.from&&Math.abs(dx)>20)i+=Math.sign(dx)}else i=Math.floor((e.clientX-dock.getBoundingClientRect().left-5)/84);
+  choose(ORDER[Math.max(0,Math.min(2,i))])});
+dock.addEventListener("pointercancel",()=>{drag=null;dock.classList.remove("drag");place(ORDER.indexOf(lang))});
+dock.addEventListener("click",e=>{if(e.detail===0&&e.target.dataset.lang)choose(e.target.dataset.lang)});
+
+/* ── light / dark ── */
+const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
+const MOON='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5A9 9 0 018.5 4a9 9 0 1011.5 11.5z"/></svg>';
+const root=document.documentElement;
+function setTheme(m){root.dataset.theme=m;const b=$("#theme");b.innerHTML=m==="dark"?SUN:MOON;b.setAttribute("aria-label",m==="dark"?"Light mode":"Dark mode")}
+setTheme(store.get("ma-theme",root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")));
+$("#theme").onclick=()=>{const m=root.dataset.theme==="dark"?"light":"dark";setTheme(m);store.set("ma-theme",m)};
+place(ORDER.indexOf(lang));
+setLang(lang);
+})();
+
+</script>
+</body>
+</html>
