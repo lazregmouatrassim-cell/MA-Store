@@ -35,13 +35,13 @@ button{cursor:pointer}
 .btn:active,.icon:active,.chip:active{transform:scale(.95)}
 .btn:disabled{background:var(--soft);border-color:var(--soft);color:var(--ink48);cursor:default}
 
-nav.global{background:var(--black);color:var(--on);font-size:12px}
+nav.global{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--black);color:var(--on);font-size:12px}
 nav.global .wrap{display:flex;align-items:center;gap:20px;height:44px}
 nav.global a{color:var(--on)}
 .brand{font-weight:700;font-size:15px;margin-inline-end:auto}
 .bag{background:none;border:0;color:var(--on);height:44px;display:flex;align-items:center;gap:6px;font-size:12px;padding:0 4px}
 .bag b{background:var(--blue);border-radius:9999px;min-width:18px;height:18px;display:grid;place-items:center;font-size:11px}
-.sub{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.sub{background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
 .sub .wrap{display:flex;align-items:center;gap:22px;height:52px;font-size:14px}
 .sub strong{font-size:21px;font-weight:600;margin-inline-end:auto}
 .sub a.l{color:var(--ink)}
@@ -62,7 +62,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .duo h2{font-size:34px}
 .duo .lead{font-size:21px}
 
-#shop{background:var(--parch);padding-block:80px;scroll-margin-top:52px}
+#shop{background:var(--parch);padding-block:80px;scroll-margin-top:44px}
 #shop h2{text-align:center}
 .tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-block:32px 24px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -78,7 +78,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .empty{text-align:center;padding:48px 0;grid-column:1/-1}
 .price{font-variant-numeric:tabular-nums}
 
-#sizes{padding-block:80px;scroll-margin-top:52px}
+#sizes{padding-block:80px;scroll-margin-top:44px}
 #sizes .wrap{max-width:780px;text-align:center}
 .scroll{overflow-x:auto;margin-top:28px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
@@ -125,10 +125,10 @@ html:not([lang="ar"]) h1{letter-spacing:-.28px;line-height:1.1}
 html:not([lang="ar"]) h2{letter-spacing:-.3px}
 html:not([lang="ar"]) body{letter-spacing:-.2px}
 html:not([lang="ar"]) .sub .wrap{gap:18px}
-@media (max-width:420px){nav.global .wrap{gap:10px}.bag span{display:none}}
+@media (max-width:420px){nav.global .wrap{gap:8px}.langs button{min-width:32px;padding:0 5px}.bag span{display:none}}
 :root[data-theme="dark"]{--canvas:#000000;--parch:#161617;--card:#1d1d1f;--ink:#f5f5f7;--ink80:#cccccc;--ink48:#98989d;--pearl:#2a2a2c;--hair:#3a3a3c;--soft:#2a2a2c;--link:#2997ff;--bar:rgba(22,22,23,.8);--glass:rgba(44,44,48,.6);--glass-edge:rgba(255,255,255,.22);--thumb:rgba(255,255,255,.18);color-scheme:dark}
 body,.card,.chip,.search,dialog,.tile,#shop,footer,.view{transition:background-color .35s,color .35s,border-color .35s}
-body{overflow-x:clip;padding-bottom:84px}
+body{overflow-x:clip}
 a,.link,.btn.ghost{color:var(--link)}
 nav.global a,nav.global a.brand{color:var(--on)} .sub a.l{color:var(--ink)} footer a{color:var(--ink80)} .sub a.btn,a.btn:not(.ghost){color:var(--on)}
 .card,.chip,.search,dialog{background:var(--card)}
@@ -139,12 +139,6 @@ img.ph.photo{aspect-ratio:4/3;object-fit:cover;border-radius:18px}
 .shadow:has(img.ph.photo){filter:none}
 .stage img.ph.photo{aspect-ratio:16/10}
 .row img.ph.photo{aspect-ratio:1;border-radius:8px}
-.dock{position:fixed;z-index:20;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 0;direction:ltr;display:grid;grid-template-columns:repeat(3,84px);padding:5px;border-radius:9999px;background:var(--glass);backdrop-filter:blur(16px) saturate(190%);-webkit-backdrop-filter:blur(16px) saturate(190%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 1px var(--glass-edge),inset 0 -6px 12px rgba(255,255,255,.12),0 10px 32px rgba(0,0,0,.22);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-.dock button{position:relative;z-index:1;height:44px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;border-radius:9999px;cursor:inherit}
-.dock .thumb{position:absolute;top:5px;left:5px;width:84px;height:44px;border-radius:9999px;background:linear-gradient(160deg,var(--thumb),rgba(255,255,255,.12) 55%,var(--thumb));border:1px solid var(--glass-edge);box-shadow:inset 0 1px 2px var(--glass-edge),0 3px 12px rgba(0,0,0,.18);backdrop-filter:brightness(1.12) saturate(160%);translate:calc(var(--x,2) * 84px) 0;transition:translate .5s cubic-bezier(.3,1.45,.5,1),scale .25s}
-.dock.drag{cursor:grabbing}
-.dock.drag .thumb{transition:scale .25s;scale:1.14 1.1}
-@media (prefers-reduced-motion:reduce){.dock .thumb{transition:none}}
 
 .navlogo{display:flex;align-items:center;margin-inline-end:auto;height:44px}
 .navlogo img{height:30px;width:auto;max-width:160px}
@@ -172,10 +166,12 @@ img.ph.photo{aspect-ratio:4/3;object-fit:cover;border-radius:18px}
 .err{color:#d70015;font-size:14px;padding:0 24px}
 :root[data-theme="dark"] .err{color:#ff453a}
 a.btn.wa{width:100%}
-.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--canvas);padding:8px 18px;border-radius:9999px;font-size:14px;z-index:21}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--canvas);padding:8px 18px;border-radius:9999px;font-size:14px;z-index:21}
 footer bdi{display:inline}
 @media (max-width:833px){.cats{grid-template-columns:minmax(0,1fr)}}
-
+.end{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.del{background:none;border:0;color:#d70015;min-height:44px;padding:0 4px;font-size:14px}
+:root[data-theme="dark"] .del{color:#ff453a}
 </style>
 </head>
 <body data-page="home">
@@ -490,7 +486,7 @@ window.PRODUCTS.classic = [
 ];
 
 (()=>{
-const T={"ar": {"brand_shoes": "الأحذية", "shop_link": "المتجر", "guide": "دليل المقاسات", "shop_btn": "تسوّق", "run": "الجري", "casual": "أحذية عادية", "boot": "البوت", "classic": "أحذية كلاسيكية", "all": "الكل", "bag": "السلة", "h_atlas": "Atlas Run. خفّة تتحرك معك.", "p_atlas": "حذاء جري بنعل مقوّس وواجهة شبكية.", "buy_now": "اشترِ الآن", "all_models": "كل الموديلات", "h_sahara": "Sahara Boot. للطرق الصعبة.", "p_sahara": "ساق مرتفعة ونعل سميك مسنّن.", "pick_size": "اختر مقاسك", "p_casbah": "بساطة تليق بكل يوم.", "p_medina": "أناقة بلا أربطة.", "buy": "اشترِ", "choose": "اختر حذاءك.", "search": "ابحث عن موديل", "h_size": "اعرف مقاسك.", "p_size": "قف على ورقة، علّم طرف الكعب وأطول إصبع، ثم قِس المسافة. القيم تقريبية.", "foot": "طول القدم (سم)", "eu": "المقاس الأوروبي", "f_shop": "المتجر", "f_run": "أحذية الجري", "f_help": "المساعدة", "f_contact": "تواصل معنا", "phone": "الهاتف", "address": "العنوان", "soon": "يُضاف لاحقاً", "legal": "© 2026 MA Store", "colors": "عدد الألوان", "color": "اللون", "size": "المقاس", "add": "أضف إلى السلة", "pick_first": "اختر المقاس أولاً", "cart": "سلتك", "demo": "هذه نسخة تجريبية ولا ترسل الطلبات. يمكنك نسخ ملخص طلبك.", "copy": "نسخ ملخص الطلب", "copied": "تم النسخ", "select_copy": "حدّد النص وانسخه", "total": "المجموع", "empty_cart": "سلتك فارغة. اختر موديلاً ومقاساً لتبدأ.", "no_result": "لا يوجد موديل بهذا الاسم. جرّب كلمة أخرى أو اختر «الكل».", "close": "إغلاق", "inc": "زيادة", "dec": "إنقاص", "order": "طلب من MA Store", "qty": "الكمية", "summary": "ملخص الطلب", "view": "عرض", "drawing": "رسم حذاء", "home_h": "اختر القسم الذي يناسبك.", "home_p": "أربعة أقسام، وفي كل قسم تشكيلة كاملة.", "running": "أحذية الجري", "sport": "أحذية رياضية", "d_running": "خفيفة للمسافات.", "d_sport": "للتمرين والحركة.", "d_casual": "راحة كل يوم.", "d_classic": "للمكتب والمناسبات.", "browse": "تصفّح القسم", "home": "الرئيسية", "count": "موديل", "order_now": "اطلب", "how_h": "اطلب عبر واتساب.", "how_p": "أضف أحذيتك إلى السلة، اكتب معلومات التوصيل، ثم أرسل الرسالة الجاهزة.", "fullname": "الاسم الكامل", "tel": "رقم الهاتف", "wilaya": "الولاية", "pick_wilaya": "اختر الولاية", "commune": "البلدية والعنوان", "method": "طريقة التوصيل", "to_home": "إلى المنزل", "to_office": "إلى مكتب التوصيل", "delivery": "التوصيل", "tbc": "يُحدد عند التأكيد", "send": "إرسال الطلب عبر واتساب", "wa_note": "يفتح واتساب والرسالة جاهزة، اضغط «إرسال» هناك ليصلنا طلبك.", "missing": "أكمل الاسم ورقم الهاتف والولاية والعنوان.", "photo": "صورة", "added": "أضيف إلى السلة"}, "fr": {"brand_shoes": "Chaussures", "shop_link": "Boutique", "guide": "Guide des tailles", "shop_btn": "Acheter", "run": "Running", "casual": "Casual", "boot": "Bottes", "classic": "Classique", "all": "Tout", "bag": "Panier", "h_atlas": "Atlas Run. La légèreté qui vous suit.", "p_atlas": "Chaussure de course à semelle incurvée et tige en mesh.", "buy_now": "Acheter", "all_models": "Tous les modèles", "h_sahara": "Sahara Boot. Pour les chemins difficiles.", "p_sahara": "Tige montante et semelle épaisse crantée.", "pick_size": "Choisir ma pointure", "p_casbah": "La simplicité de tous les jours.", "p_medina": "L’élégance sans lacets.", "buy": "Acheter", "choose": "Choisissez votre paire.", "search": "Rechercher un modèle", "h_size": "Trouvez votre pointure.", "p_size": "Posez le pied sur une feuille, marquez le talon et l’orteil le plus long, puis mesurez. Valeurs indicatives.", "foot": "Longueur du pied (cm)", "eu": "Pointure EU", "f_shop": "Boutique", "f_run": "Chaussures de running", "f_help": "Aide", "f_contact": "Contact", "phone": "Téléphone", "address": "Adresse", "soon": "À ajouter", "legal": "© 2026 MA Store", "colors": "Coloris", "color": "Couleur", "size": "Pointure", "add": "Ajouter au panier", "pick_first": "Choisissez d’abord une pointure", "cart": "Votre panier", "demo": "Version de démonstration : aucune commande n’est envoyée. Vous pouvez copier le récapitulatif.", "copy": "Copier le récapitulatif", "copied": "Copié", "select_copy": "Sélectionnez et copiez", "total": "Total", "empty_cart": "Votre panier est vide. Choisissez un modèle et une pointure.", "no_result": "Aucun modèle trouvé. Essayez un autre mot ou choisissez « Tout ».", "close": "Fermer", "inc": "Augmenter", "dec": "Diminuer", "order": "Commande MA Store", "qty": "Qté", "summary": "Récapitulatif de la commande", "view": "Voir", "drawing": "Illustration de chaussure", "home_h": "Choisissez votre univers.", "home_p": "Quatre collections, chacune avec son propre choix.", "running": "Running", "sport": "Sport", "d_running": "Légères pour la distance.", "d_sport": "Pour l’entraînement.", "d_casual": "Le confort au quotidien.", "d_classic": "Pour le bureau et les occasions.", "browse": "Voir la collection", "home": "Accueil", "count": "modèles", "order_now": "Commander", "how_h": "Commandez sur WhatsApp.", "how_p": "Ajoutez vos chaussures, renseignez la livraison, puis envoyez le message prêt.", "fullname": "Nom complet", "tel": "Numéro de téléphone", "wilaya": "Wilaya", "pick_wilaya": "Choisir la wilaya", "commune": "Commune et adresse", "method": "Mode de livraison", "to_home": "À domicile", "to_office": "Au bureau de livraison", "delivery": "Livraison", "tbc": "à confirmer", "send": "Envoyer sur WhatsApp", "wa_note": "WhatsApp s’ouvre avec le message prêt : appuyez sur « Envoyer ».", "missing": "Indiquez le nom, le téléphone, la wilaya et l’adresse.", "photo": "Photo", "added": "Ajouté au panier"}, "en": {"brand_shoes": "Shoes", "shop_link": "Store", "guide": "Size guide", "shop_btn": "Shop", "run": "Running", "casual": "Casual", "boot": "Boots", "classic": "Classic", "all": "All", "bag": "Bag", "h_atlas": "Atlas Run. Light on every step.", "p_atlas": "A running shoe with a curved sole and mesh upper.", "buy_now": "Buy now", "all_models": "All models", "h_sahara": "Sahara Boot. Built for rough roads.", "p_sahara": "High shaft, thick lugged sole.", "pick_size": "Choose your size", "p_casbah": "Simple enough for every day.", "p_medina": "Smart without laces.", "buy": "Buy", "choose": "Choose your pair.", "search": "Search models", "h_size": "Find your size.", "p_size": "Stand on a sheet of paper, mark your heel and longest toe, then measure. Values are approximate.", "foot": "Foot length (cm)", "eu": "EU size", "f_shop": "Store", "f_run": "Running shoes", "f_help": "Help", "f_contact": "Contact", "phone": "Phone", "address": "Address", "soon": "Coming soon", "legal": "© 2026 MA Store", "colors": "Colours", "color": "Colour", "size": "Size", "add": "Add to bag", "pick_first": "Choose a size first", "cart": "Your bag", "demo": "This is a demo and does not send orders. You can copy your order summary.", "copy": "Copy order summary", "copied": "Copied", "select_copy": "Select the text and copy", "total": "Total", "empty_cart": "Your bag is empty. Pick a model and a size to start.", "no_result": "No model matches. Try another word or choose “All”.", "close": "Close", "inc": "Increase", "dec": "Decrease", "order": "MA Store order", "qty": "Qty", "summary": "Order summary", "view": "View", "drawing": "Shoe illustration", "home_h": "Choose your section.", "home_p": "Four collections, each with its own range.", "running": "Running", "sport": "Sport", "d_running": "Light for distance.", "d_sport": "Made for training.", "d_casual": "Everyday comfort.", "d_classic": "For work and occasions.", "browse": "Browse", "home": "Home", "count": "models", "order_now": "Order", "how_h": "Order on WhatsApp.", "how_p": "Add your shoes, fill in delivery details, then send the ready-made message.", "fullname": "Full name", "tel": "Phone number", "wilaya": "Wilaya", "pick_wilaya": "Choose wilaya", "commune": "Commune and address", "method": "Delivery method", "to_home": "Home delivery", "to_office": "Pickup office", "delivery": "Delivery", "tbc": "to be confirmed", "send": "Send on WhatsApp", "wa_note": "WhatsApp opens with your message ready. Press send there.", "missing": "Fill in name, phone, wilaya and address.", "photo": "Photo", "added": "Added to bag"}};
+const T={"ar": {"removed": "تم حذف المنتج من السلة", "remove": "حذف", "remove_cart": "حذف من السلة", "brand_shoes": "الأحذية", "shop_link": "المتجر", "guide": "دليل المقاسات", "shop_btn": "تسوّق", "run": "الجري", "casual": "أحذية عادية", "boot": "البوت", "classic": "أحذية كلاسيكية", "all": "الكل", "bag": "السلة", "h_atlas": "Atlas Run. خفّة تتحرك معك.", "p_atlas": "حذاء جري بنعل مقوّس وواجهة شبكية.", "buy_now": "اشترِ الآن", "all_models": "كل الموديلات", "h_sahara": "Sahara Boot. للطرق الصعبة.", "p_sahara": "ساق مرتفعة ونعل سميك مسنّن.", "pick_size": "اختر مقاسك", "p_casbah": "بساطة تليق بكل يوم.", "p_medina": "أناقة بلا أربطة.", "buy": "اشترِ", "choose": "اختر حذاءك.", "search": "ابحث عن موديل", "h_size": "اعرف مقاسك.", "p_size": "قف على ورقة، علّم طرف الكعب وأطول إصبع، ثم قِس المسافة. القيم تقريبية.", "foot": "طول القدم (سم)", "eu": "المقاس الأوروبي", "f_shop": "المتجر", "f_run": "أحذية الجري", "f_help": "المساعدة", "f_contact": "تواصل معنا", "phone": "الهاتف", "address": "العنوان", "soon": "يُضاف لاحقاً", "legal": "© 2026 MA Store", "colors": "عدد الألوان", "color": "اللون", "size": "المقاس", "add": "أضف إلى السلة", "pick_first": "اختر المقاس أولاً", "cart": "سلتك", "demo": "هذه نسخة تجريبية ولا ترسل الطلبات. يمكنك نسخ ملخص طلبك.", "copy": "نسخ ملخص الطلب", "copied": "تم النسخ", "select_copy": "حدّد النص وانسخه", "total": "المجموع", "empty_cart": "سلتك فارغة. اختر موديلاً ومقاساً لتبدأ.", "no_result": "لا يوجد موديل بهذا الاسم. جرّب كلمة أخرى أو اختر «الكل».", "close": "إغلاق", "inc": "زيادة", "dec": "إنقاص", "order": "طلب من MA Store", "qty": "الكمية", "summary": "ملخص الطلب", "view": "عرض", "drawing": "رسم حذاء", "home_h": "اختر القسم الذي يناسبك.", "running": "أحذية الجري", "sport": "أحذية رياضية", "d_running": "خفيفة للمسافات.", "d_sport": "للتمرين والحركة.", "d_casual": "راحة كل يوم.", "d_classic": "للمكتب والمناسبات.", "browse": "تصفّح القسم", "home": "الرئيسية", "count": "موديل", "order_now": "اطلب", "how_h": "MA Store", "how_p": "يوفر لكم متجرنا تشكيلة متنوعة من الأحذية، مختارة بعناية لراحتكم وأناقتكم.", "fullname": "الاسم الكامل", "tel": "رقم الهاتف", "wilaya": "الولاية", "pick_wilaya": "اختر الولاية", "commune": "البلدية والعنوان", "method": "طريقة التوصيل", "to_home": "إلى المنزل", "to_office": "إلى مكتب التوصيل", "delivery": "التوصيل", "tbc": "يُحدد عند التأكيد", "send": "إرسال الطلب عبر واتساب", "wa_note": "يفتح واتساب والرسالة جاهزة، اضغط «إرسال» هناك ليصلنا طلبك.", "missing": "أكمل الاسم ورقم الهاتف والولاية والعنوان.", "photo": "صورة", "added": "أضيف إلى السلة"}, "fr": {"removed": "Article retiré du panier", "remove": "Supprimer", "remove_cart": "Retirer du panier", "brand_shoes": "Chaussures", "shop_link": "Boutique", "guide": "Guide des tailles", "shop_btn": "Acheter", "run": "Running", "casual": "Casual", "boot": "Bottes", "classic": "Classique", "all": "Tout", "bag": "Panier", "h_atlas": "Atlas Run. La légèreté qui vous suit.", "p_atlas": "Chaussure de course à semelle incurvée et tige en mesh.", "buy_now": "Acheter", "all_models": "Tous les modèles", "h_sahara": "Sahara Boot. Pour les chemins difficiles.", "p_sahara": "Tige montante et semelle épaisse crantée.", "pick_size": "Choisir ma pointure", "p_casbah": "La simplicité de tous les jours.", "p_medina": "L’élégance sans lacets.", "buy": "Acheter", "choose": "Choisissez votre paire.", "search": "Rechercher un modèle", "h_size": "Trouvez votre pointure.", "p_size": "Posez le pied sur une feuille, marquez le talon et l’orteil le plus long, puis mesurez. Valeurs indicatives.", "foot": "Longueur du pied (cm)", "eu": "Pointure EU", "f_shop": "Boutique", "f_run": "Chaussures de running", "f_help": "Aide", "f_contact": "Contact", "phone": "Téléphone", "address": "Adresse", "soon": "À ajouter", "legal": "© 2026 MA Store", "colors": "Coloris", "color": "Couleur", "size": "Pointure", "add": "Ajouter au panier", "pick_first": "Choisissez d’abord une pointure", "cart": "Votre panier", "demo": "Version de démonstration : aucune commande n’est envoyée. Vous pouvez copier le récapitulatif.", "copy": "Copier le récapitulatif", "copied": "Copié", "select_copy": "Sélectionnez et copiez", "total": "Total", "empty_cart": "Votre panier est vide. Choisissez un modèle et une pointure.", "no_result": "Aucun modèle trouvé. Essayez un autre mot ou choisissez « Tout ».", "close": "Fermer", "inc": "Augmenter", "dec": "Diminuer", "order": "Commande MA Store", "qty": "Qté", "summary": "Récapitulatif de la commande", "view": "Voir", "drawing": "Illustration de chaussure", "home_h": "Choisissez votre univers.", "running": "Running", "sport": "Sport", "d_running": "Légères pour la distance.", "d_sport": "Pour l’entraînement.", "d_casual": "Le confort au quotidien.", "d_classic": "Pour le bureau et les occasions.", "browse": "Voir la collection", "home": "Accueil", "count": "modèles", "order_now": "Commander", "how_h": "MA Store", "how_p": "Notre boutique vous propose un large choix de chaussures, sélectionnées avec soin pour votre confort et votre élégance.", "fullname": "Nom complet", "tel": "Numéro de téléphone", "wilaya": "Wilaya", "pick_wilaya": "Choisir la wilaya", "commune": "Commune et adresse", "method": "Mode de livraison", "to_home": "À domicile", "to_office": "Au bureau de livraison", "delivery": "Livraison", "tbc": "à confirmer", "send": "Envoyer sur WhatsApp", "wa_note": "WhatsApp s’ouvre avec le message prêt : appuyez sur « Envoyer ».", "missing": "Indiquez le nom, le téléphone, la wilaya et l’adresse.", "photo": "Photo", "added": "Ajouté au panier"}, "en": {"removed": "Removed from cart", "remove": "Remove", "remove_cart": "Remove from cart", "brand_shoes": "Shoes", "shop_link": "Store", "guide": "Size guide", "shop_btn": "Shop", "run": "Running", "casual": "Casual", "boot": "Boots", "classic": "Classic", "all": "All", "bag": "Bag", "h_atlas": "Atlas Run. Light on every step.", "p_atlas": "A running shoe with a curved sole and mesh upper.", "buy_now": "Buy now", "all_models": "All models", "h_sahara": "Sahara Boot. Built for rough roads.", "p_sahara": "High shaft, thick lugged sole.", "pick_size": "Choose your size", "p_casbah": "Simple enough for every day.", "p_medina": "Smart without laces.", "buy": "Buy", "choose": "Choose your pair.", "search": "Search models", "h_size": "Find your size.", "p_size": "Stand on a sheet of paper, mark your heel and longest toe, then measure. Values are approximate.", "foot": "Foot length (cm)", "eu": "EU size", "f_shop": "Store", "f_run": "Running shoes", "f_help": "Help", "f_contact": "Contact", "phone": "Phone", "address": "Address", "soon": "Coming soon", "legal": "© 2026 MA Store", "colors": "Colours", "color": "Colour", "size": "Size", "add": "Add to bag", "pick_first": "Choose a size first", "cart": "Your bag", "demo": "This is a demo and does not send orders. You can copy your order summary.", "copy": "Copy order summary", "copied": "Copied", "select_copy": "Select the text and copy", "total": "Total", "empty_cart": "Your bag is empty. Pick a model and a size to start.", "no_result": "No model matches. Try another word or choose “All”.", "close": "Close", "inc": "Increase", "dec": "Decrease", "order": "MA Store order", "qty": "Qty", "summary": "Order summary", "view": "View", "drawing": "Shoe illustration", "home_h": "Choose your section.", "running": "Running", "sport": "Sport", "d_running": "Light for distance.", "d_sport": "Made for training.", "d_casual": "Everyday comfort.", "d_classic": "For work and occasions.", "browse": "Browse", "home": "Home", "count": "models", "order_now": "Order", "how_h": "MA Store", "how_p": "Our store offers a wide range of footwear, carefully selected for your comfort and style.", "fullname": "Full name", "tel": "Phone number", "wilaya": "Wilaya", "pick_wilaya": "Choose wilaya", "commune": "Commune and address", "method": "Delivery method", "to_home": "Home delivery", "to_office": "Pickup office", "delivery": "Delivery", "tbc": "to be confirmed", "send": "Send on WhatsApp", "wa_note": "WhatsApp opens with your message ready. Press send there.", "missing": "Fill in name, phone, wilaya and address.", "photo": "Photo", "added": "Added to bag"}};
 const W=[["أدرار", "Adrar"], ["الشلف", "Chlef"], ["الأغواط", "Laghouat"], ["أم البواقي", "Oum El Bouaghi"], ["باتنة", "Batna"], ["بجاية", "Béjaïa"], ["بسكرة", "Biskra"], ["بشار", "Béchar"], ["البليدة", "Blida"], ["البويرة", "Bouira"], ["تمنراست", "Tamanrasset"], ["تبسة", "Tébessa"], ["تلمسان", "Tlemcen"], ["تيارت", "Tiaret"], ["تيزي وزو", "Tizi Ouzou"], ["الجزائر", "Alger"], ["الجلفة", "Djelfa"], ["جيجل", "Jijel"], ["سطيف", "Sétif"], ["سعيدة", "Saïda"], ["سكيكدة", "Skikda"], ["سيدي بلعباس", "Sidi Bel Abbès"], ["عنابة", "Annaba"], ["قالمة", "Guelma"], ["قسنطينة", "Constantine"], ["المدية", "Médéa"], ["مستغانم", "Mostaganem"], ["المسيلة", "M'Sila"], ["معسكر", "Mascara"], ["ورقلة", "Ouargla"], ["وهران", "Oran"], ["البيض", "El Bayadh"], ["إليزي", "Illizi"], ["برج بوعريريج", "Bordj Bou Arréridj"], ["بومرداس", "Boumerdès"], ["الطارف", "El Tarf"], ["تندوف", "Tindouf"], ["تيسمسيلت", "Tissemsilt"], ["الوادي", "El Oued"], ["خنشلة", "Khenchela"], ["سوق أهراس", "Souk Ahras"], ["تيبازة", "Tipaza"], ["ميلة", "Mila"], ["عين الدفلى", "Aïn Defla"], ["النعامة", "Naâma"], ["عين تموشنت", "Aïn Témouchent"], ["غرداية", "Ghardaïa"], ["غليزان", "Relizane"], ["تيميمون", "Timimoun"], ["برج باجي مختار", "Bordj Badji Mokhtar"], ["أولاد جلال", "Ouled Djellal"], ["بني عباس", "Béni Abbès"], ["عين صالح", "In Salah"], ["عين قزام", "In Guezzam"], ["تقرت", "Touggourt"], ["جانت", "Djanet"], ["المغير", "El M'Ghair"], ["المنيعة", "El Meniaa"], ["أفلو", "Aflou"], ["بريكة", "Barika"], ["القنطرة", "El Kantara"], ["بئر العاتر", "Bir El Ater"], ["العريشة", "El Aricha"], ["قصر الشلالة", "Ksar Chellala"], ["عين وسارة", "Aïn Oussera"], ["مسعد", "Messaad"], ["قصر البخاري", "Ksar El Boukhari"], ["بوسعادة", "Bou Saâda"], ["الأبيض سيدي الشيخ", "El Abiodh Sidi Cheikh"]];
 const C={black:["أسود","#2b2b2f","#57575f","#f2f2f0"],white:["أبيض","#eceae6","#b9b7b2","#ffffff"],sand:["رملي","#c7a57a","#8d6c45","#efe6d6"],navy:["كحلي","#2c3e5e","#8ea0bd","#f1efe9"],red:["أحمر","#b23a32","#2a2a2c","#f4f1ec"],olive:["زيتي","#6b6f45","#3d4027","#d9cdb4"],brown:["بني","#7a4a2b","#452714","#3a2618"],tan:["عسلي","#b5763f","#6e421e","#43301f"],gray:["رمادي","#9a9ca3","#4a4c53","#ffffff"]};
 function shoe(type,key){
@@ -575,17 +571,15 @@ $("#app").innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hi
 </defs></svg>
 <nav class="global"><div class="wrap">
   <a class="navlogo brand" href="index.html"><bdi>MA Store</bdi></a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">عربي</button></div>
   <button class="theme" id="theme" type="button"></button>
   <button class="bag" id="openCart" type="button"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h12l-1 11H3zM5 6V4a3 3 0 016 0v2"/></svg><span data-i="bag"></span> <b id="count">0</b></button>
 </div></nav>
-<div class="sub"><div class="wrap"><strong id="title"></strong><a class="l" href="index.html" data-i="home"></a>${CATS.map(c=>`<a class="l" href="${c}.html" data-i="${c}"></a>`).join("")}<a class="btn" href="index.html" id="back" data-i="home"></a></div></div>
 <main id="main"></main>
 <footer><div class="wrap"><div class="cols">
   <div><h3 data-i="f_shop"></h3>${CATS.map(c=>`<a href="${c}.html" data-i="${c}"></a>`).join("")}</div>
   <div><h3 data-i="f_contact"></h3><a href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">WhatsApp: <bdi dir="ltr">${esc(CFG.phone)}</bdi></a></div>
 </div><p class="legal" data-i="legal"></p></div></footer>
-<div class="dock" id="dock" role="group" aria-label="Language"><i class="thumb" aria-hidden="true"></i>
-  <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">عربي</button></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog id="cart" style="width:min(600px,calc(100% - 24px))">
   <div class="dhead"><h2 style="font-size:28px" data-i="cart"></h2><button class="icon" type="button" id="close" data-al="close">×</button></div>
@@ -608,13 +602,13 @@ if(CFG.logo){const im=new Image();im.alt="MA Store";im.onload=()=>{$(".navlogo")
 function main(){
   const m=$("#main");
   if(PAGE==="home"){
-    $("#title").textContent=t("brand_shoes");
-    m.innerHTML=`<section class="tile"><div class="wrap"><h1>${t("home_h")}</h1><p class="lead">${t("home_p")}</p></div></section>
-    <div class="cats">${CATS.map((c,n)=>`<section class="tile ${n===1||n===2?"dark":"parch"}"><h2>${t(c)}</h2><p class="lead sec">${t("d_"+c)}</p><div class="cta"><a class="btn" href="${c}.html">${t("browse")}</a></div>${figure(c,0,0,CFG.home[c].image,CFG.home[c].temp,t(c))}</section>`).join("")}</div>
+    
+    m.innerHTML=`<section class="tile"><div class="wrap"><h1>${t("home_h")}</h1></div></section>
+    <div class="cats">${CATS.map((c,n)=>`<section class="tile parch"><h2>${t(c)}</h2><p class="lead sec">${t("d_"+c)}</p><div class="cta"><a class="btn" href="${c}.html">${t("browse")}</a></div>${figure(c,0,0,CFG.home[c].image,CFG.home[c].temp,t(c))}</section>`).join("")}</div>
     <section class="tile"><div class="wrap"><h2>${t("how_h")}</h2><p class="lead">${t("how_p")}</p></div></section>`;
   }else{
     const list=ALL.filter(p=>p.cat===PAGE);
-    $("#title").textContent=t(PAGE);
+    
     m.innerHTML=`<section id="shop" style="padding-block:48px"><div class="wrap"><h2>${t(PAGE)}</h2><p style="text-align:center">${t("d_"+PAGE)} ${list.length} ${t("count")}</p>
     <div class="tools"><input class="search" id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}"></div>
     <div class="grid">${list.map(p=>`<article class="card" data-id="${p.id}" data-name="${esc(p.name.toLowerCase())}">
@@ -622,7 +616,7 @@ function main(){
       <div class="dots">${[0,1,2,3].map(v=>`<button type="button" data-v="${v}" aria-label="${t("photo")} ${v+1}" aria-current="${v===0}"></button>`).join("")}</div>
       <h3><bdi>${esc(p.name)}</bdi></h3><span class="price">${money(p.price)}</span>
       <div class="acts"><select aria-label="${t("size")}"><option value="">${t("pick_size")}</option>${CFG.sizes.map(s=>`<option>${s}</option>`).join("")}</select>
-      <button type="button" class="btn" data-add>${t("add")}</button><button type="button" class="btn ghost" data-order>${t("order_now")}</button></div></article>`).join("")}</div></div></section>`;
+      <button type="button" class="btn" data-add>${t("add")}</button><button type="button" class="btn ghost" data-order>${t("order_now")}</button><button type="button" class="del" data-remove hidden>${t("remove_cart")}</button></div></article>`).join("")}</div></div></section>`;
     $("#q").oninput=e=>{const q=e.target.value.trim().toLowerCase();$$(".card").forEach(c=>c.hidden=!c.dataset.name.includes(q))};
     $$(".slides").forEach(s=>s.addEventListener("scroll",()=>{const i=Math.round(s.scrollLeft/s.clientWidth);s.nextElementSibling.querySelectorAll("button").forEach((b,n)=>b.setAttribute("aria-current",n===i))},{passive:true}));
   }
@@ -649,7 +643,8 @@ function totals(){
 function drawCart(){
   store.set("ma-cart2",cart);
   $("#count").textContent=cart.reduce((n,i)=>n+i.qty,0);
-  $("#items").innerHTML=cart.map((i,x)=>{const p=find(i.id);return `<div class="row">${figure(p.cat,p.i,0,p.images[0],"",p.name)}<div><h3><bdi>${esc(p.name)}</bdi></h3><span style="font-size:14px">${t("size")} ${i.size}</span><div class="qty"><button type="button" data-q="1" data-x="${x}" aria-label="${t("inc")}">+</button><span>${i.qty}</span><button type="button" data-q="-1" data-x="${x}" aria-label="${t("dec")}">−</button></div></div><span class="price">${money(p.price*i.qty)}</span></div>`}).join("")||`<p class="empty">${t("empty_cart")}</p>`;
+  $("#items").innerHTML=cart.map((i,x)=>{const p=find(i.id);return `<div class="row">${figure(p.cat,p.i,0,p.images[0],"",p.name)}<div><h3><bdi>${esc(p.name)}</bdi></h3><span style="font-size:14px">${t("size")} ${i.size}</span><div class="qty"><button type="button" data-q="1" data-x="${x}" aria-label="${t("inc")}">+</button><span>${i.qty}</span><button type="button" data-q="-1" data-x="${x}" aria-label="${t("dec")}">−</button></div></div><div class="end"><span class="price">${money(p.price*i.qty)}</span><button type="button" class="del" data-del="${x}" aria-label="${t("remove")} ${esc(p.name)}">${t("remove")}</button></div></div>`}).join("")||`<p class="empty">${t("empty_cart")}</p>`;
+  $$(".card").forEach(c=>c.querySelector("[data-remove]").hidden=!cart.some(i=>i.id===c.dataset.id));
   totals();
 }
 $("#form").addEventListener("input",totals);
@@ -659,12 +654,14 @@ const openCart=()=>{drawCart();$("#cart").showModal()};
 $("#openCart").onclick=openCart;
 $("#close").onclick=()=>$("#cart").close();
 $("#cart").addEventListener("click",e=>{if(e.target===$("#cart"))$("#cart").close();
+  const d=e.target.closest("[data-del]");if(d){cart.splice(+d.dataset.del,1);drawCart();return}
   const b=e.target.closest("[data-q]");if(b){const i=cart[b.dataset.x];i.qty+=+b.dataset.q;if(i.qty<1)cart.splice(b.dataset.x,1);drawCart()}});
 let timer;
 $("#main").addEventListener("click",e=>{
   const card=e.target.closest(".card");if(!card)return;
   const dot=e.target.closest("[data-v]");
   if(dot){const s=card.querySelector(".slides");s.scrollTo({left:dot.dataset.v*s.clientWidth,behavior:"smooth"});return}
+  if(e.target.closest("[data-remove]")){cart=cart.filter(i=>i.id!==card.dataset.id);drawCart();toast(t("removed"));return}
   const order=e.target.closest("[data-order]");if(!order&&!e.target.closest("[data-add]"))return;
   const sel=card.querySelector("select");
   if(!sel.value){sel.focus();toast(t("pick_first"));return}
@@ -674,7 +671,7 @@ $("#main").addEventListener("click",e=>{
 });
 function toast(x){const el=$("#toast");el.textContent=x;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,1800)}
 
-/* ── language (drag the glass pill) ── */
+/* ── language ── */
 function setLang(l){
   lang=l;store.set("ma-lang",l);
   const h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
@@ -684,27 +681,18 @@ function setLang(l){
   $$("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
   $$("[data-al]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.al)));
   $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  $("#back").hidden=PAGE==="home";
   document.title=PAGE==="home"?"MA Store":`${t(PAGE)} | MA Store`;
   main();drawCart();
 }
-const ORDER=["en","fr","ar"],dock=$("#dock");
-const place=i=>dock.style.setProperty("--x",i);
+const ORDER=["en","fr","ar"];
 function choose(l){
-  place(ORDER.indexOf(l)); if(l===lang)return;
+  if(l===lang)return;
   const dir=ORDER.indexOf(l)<ORDER.indexOf(lang)?-1:1;
   setLang(l);
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches)
     $("#main").animate([{opacity:0,translate:`${dir*40}px 0`},{opacity:1,translate:"0 0"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"});
 }
-let drag=null;
-dock.addEventListener("pointerdown",e=>{drag={x:e.clientX,from:ORDER.indexOf(lang),moved:false};dock.setPointerCapture(e.pointerId)});
-dock.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6){drag.moved=true;dock.classList.add("drag")}if(drag.moved)place(Math.max(0,Math.min(2,drag.from+dx/84)))});
-dock.addEventListener("pointerup",e=>{if(!drag)return;const d=drag,dx=e.clientX-d.x;drag=null;dock.classList.remove("drag");let i;
-  if(d.moved){i=Math.round(d.from+dx/84);if(i===d.from&&Math.abs(dx)>20)i+=Math.sign(dx)}else i=Math.floor((e.clientX-dock.getBoundingClientRect().left-5)/84);
-  choose(ORDER[Math.max(0,Math.min(2,i))])});
-dock.addEventListener("pointercancel",()=>{drag=null;dock.classList.remove("drag");place(ORDER.indexOf(lang))});
-dock.addEventListener("click",e=>{if(e.detail===0&&e.target.dataset.lang)choose(e.target.dataset.lang)});
+$(".langs").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)choose(b.dataset.lang)});
 
 /* ── light / dark ── */
 const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
@@ -713,7 +701,6 @@ const root=document.documentElement;
 function setTheme(m){root.dataset.theme=m;const b=$("#theme");b.innerHTML=m==="dark"?SUN:MOON;b.setAttribute("aria-label",m==="dark"?"Light mode":"Dark mode")}
 setTheme(store.get("ma-theme",root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")));
 $("#theme").onclick=()=>{const m=root.dataset.theme==="dark"?"light":"dark";setTheme(m);store.set("ma-theme",m)};
-place(ORDER.indexOf(lang));
 setLang(lang);
 })();
 
